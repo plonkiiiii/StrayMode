@@ -1,10 +1,13 @@
-﻿using UnityEngine;
+﻿// Step through and leave your problems behind. Your problems will follow you anyway.
+using UnityEngine;
 namespace Straymode
 {
+    // Class is in session.
     class Portal : MonoBehaviour
     {
         public Transform endpoint;
 
+        // Something touched me. Ew.
         void OnTriggerEnter(Collider other)
         {
             if (other.gameObject.CompareTag("Player"))

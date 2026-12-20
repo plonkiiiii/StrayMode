@@ -1,4 +1,5 @@
-﻿using JetBrains.Annotations;
+﻿// GET OVER HERE (not affiliated with any yellow ninjas).
+using JetBrains.Annotations;
 using Straymode.IdentifierCode;
 using System;
 using System.Collections.Generic;
@@ -8,11 +9,13 @@ using UnityEngine.AI;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // A class act.
     public class Puller : MonoBehaviour
     {
         public float range = 20f;
         bool pullingBoss;
 
+        // Day one. Let's do this.
         public void Start()
         {
             InvokeRepeating("TryPull", 0.1f, 0.1f);
@@ -22,6 +25,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         List<PulledEnemyID> pulledEnemies = new();
         List<EnemyIdentifier> hitEnemies = new();
 
+        // Do or do not pull. There is no try. Except there is, it's in the name.
         public void TryPull()
         {
             List<EnemyIdentifier> toRemove = new List<EnemyIdentifier>();
@@ -83,6 +87,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         float l = 0;
 
+        // Are we there yet? Are we there yet? Are we there yet?
         public void Update()
         {
             l += Time.deltaTime * (pullingBoss ? 2 : 1);
@@ -131,6 +136,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // It's been an honor.
         public void OnDestroy()
         {
             foreach (PulledEnemyID id in pulledEnemies)

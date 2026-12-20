@@ -1,4 +1,5 @@
-﻿using Straymode.InGameCode.CustomProjectiles;
+﻿// Sickles. For harvesting crops. The crops are Husks.
+using Straymode.InGameCode.CustomProjectiles;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,6 +9,7 @@ using static Straymode.MainCode;
 
 namespace Straymode.WeaponCode
 {
+    // Behold, a class.
     public class StraySickles : MonoBehaviour
     {
         public Animator anim;
@@ -49,6 +51,7 @@ namespace Straymode.WeaponCode
         public void Start() => Reset();
         public void OnEnable() => Reset();
 
+        // Have you tried turning it off and on again?
         public void Reset()
         {
             isReady = false;
@@ -71,17 +74,20 @@ namespace Straymode.WeaponCode
             if (!MainCode.sickles.Contains(this)) MainCode.sickles.Add(this);
         }
 
+        // Lights out.
         public void OnDisable()
         {
             ammo.autoRegen = true;
             if (MainCode.sickles.Contains(this)) MainCode.sickles.Remove(this);
         }
 
+        // Rest in pieces.
         public void OnDestroy()
         {
             if (MainCode.sickles.Contains(this)) MainCode.sickles.Remove(this);
         }
 
+        // The heartbeat. Ba-dum.
         public void Update()
         {
             if (ammoCount > 0)
@@ -119,6 +125,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Harvest season.
         public void Shoot()
         {
             aud.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
@@ -144,6 +151,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Shoot, but more dramatic.
         public void Fire(int type = 0)
         {
             switch (type)

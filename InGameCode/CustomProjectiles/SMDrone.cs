@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿// A friendly drone. For once a drone in this game is on your side. Cherish it.
+using System.Collections.Generic;
 using ULTRAKILL.Cheats;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ using static Straymode.MainCode;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // Behold, a class.
     public class SMDrone : MonoBehaviour
     {
         public GameObject sourceWeapon;
@@ -23,6 +25,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         private Slider chargeSlider;
 
+        // Boot sequence engaged.
         public void Start()
         {
             nmov = NewMovement.Instance.transform;
@@ -40,6 +43,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             chargeSlider = drone.GetComponentInChildren<Slider>();
         }
 
+        // Called once per frame. Unity said so (it's in the template).
         public void Update()
         {
             num = Mathf.MoveTowards(num, Mathf.Infinity, Time.deltaTime * 90f) % 360f;
@@ -78,6 +82,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             chargeSlider.value = charge;
         }
 
+        // 50 times a second, like clockwork.
         public void FixedUpdate()
         {
             bool canHit = false;

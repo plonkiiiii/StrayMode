@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿// Throw a whole ship anchor at a demon. Naval warfare has never been this personal.
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Straymode.InGameCode;
@@ -8,6 +9,7 @@ using System.Linq;
 
 namespace Straymode.WeaponCode
 {
+    // Class is in session.
     public class Anchor : MonoBehaviour
     {
         float charge;
@@ -51,6 +53,7 @@ namespace Straymode.WeaponCode
 
         public AudioSource chargeSnd;
 
+        // Back in action.
         public void OnEnable()
         {
             f = 0;
@@ -105,6 +108,7 @@ namespace Straymode.WeaponCode
             f = 0;
         }
 
+        // We're live!
         public void Start()
         {
             source = InputManager.Instance.InputSource;
@@ -135,6 +139,7 @@ namespace Straymode.WeaponCode
                 }
             }
         }
+        // F in the chat.
         void OnDestroy()
         {
             ;
@@ -333,11 +338,13 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Back to factory settings.
         public void Reset()
         {
             if(curProj != null) Destroy(curProj.gameObject);
             charge = 0; pt = 0;
         }
+        // The heartbeat. Ba-dum.
         public void Update()
         {
             if (variant == 2)

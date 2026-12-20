@@ -1,18 +1,22 @@
-﻿using System;
+﻿// Dual wield, but angry about it.
+using System;
 using UnityEngine;
 using HarmonyLib;
 
 namespace Straymode.WeaponCode
 {
+    // A class act.
     public class EnrageWield : MonoBehaviour
     {
         // Token: 0x060005A7 RID: 1447 RVA: 0x00027771 File Offset: 0x00025971
+        // Wakey wakey, eggs and bakey.
         public void Awake()
         {
             this.meter = MonoSingleton<PowerUpMeter>.Instance;
         }
 
         // Token: 0x060005A8 RID: 1448 RVA: 0x0002778C File Offset: 0x0002598C
+        // And so it begins.
         public void Start()
         {
             if (this.juiceAmount == 0f)
@@ -29,18 +33,21 @@ namespace Straymode.WeaponCode
         }
 
         // Token: 0x060005A9 RID: 1449 RVA: 0x00027884 File Offset: 0x00025A84
+        // Lights on.
         public void OnEnable()
         {
             MainCode.rageCount++;
         }
 
         // Token: 0x060005AA RID: 1450 RVA: 0x0002789D File Offset: 0x00025A9D
+        // Brb.
         public void OnDisable()
         {
             MainCode.rageCount--;
         }
 
         // Token: 0x060005AB RID: 1451 RVA: 0x000278B6 File Offset: 0x00025AB6
+        // Tick tock.
         public void Update()
         {
             if (this.juiceGiven && this.meter.juice <= 0f)
@@ -50,6 +57,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Powerup over. Back to your regular rage.
         public void EndPowerUp()
         {
             Destroy(base.gameObject);
@@ -68,9 +76,11 @@ namespace Straymode.WeaponCode
         public float delay;
     }
 
+    // Two of everything. Twice the fun, twice the ammo, twice the bugs.
     [HarmonyPatch]
     public static class DualPatch
     {
+        // You died. It's fine. We've all been there. (Respawn handling.)
         [HarmonyPrefix]
         [HarmonyPatch(typeof(NewMovement), "Respawn")]
         public static void RespawnPatch()
@@ -80,6 +90,7 @@ namespace Straymode.WeaponCode
                 ew.EndPowerUp();
             }
         }
+        // Two hands, two guns, zero chill.
         [HarmonyPrefix]
         [HarmonyPatch(typeof(DualWieldPickup), "PickedUp")]
         public static bool DualWieldPatch(DualWieldPickup __instance)

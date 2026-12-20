@@ -1,15 +1,19 @@
-﻿using UnityEngine;
+﻿// Player Streetcleaner beam. Yes, YOU get to be the flamethrower guy now.
+using UnityEngine;
 
 namespace Straymode
 {
+    // Behold, a class.
     public class PlySCBeam : MonoBehaviour
     {
         private GameObject hitParticle;
 
+        // Boot sequence engaged.
         private void Start()
         {
             hitParticle = new GameObject();
         }
+        // Called once per frame. Unity said so (it's in the template).
         private void Update()
         {
             this.hitPosition = base.transform.position + base.transform.forward * 100f;

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿// A hand-rolled physics engine for one (1) anchor. Isaac Newton is watching and he is nervous.
+using UnityEngine;
 using Straymode.WeaponCode;
 using static Straymode.MainCode;
 using ULTRAKILL.Portal;
@@ -6,6 +7,7 @@ using ULTRAKILL.Cheats;
 
 namespace Straymode.InGameCode
 {
+    // Class is in session.
     [ExecuteAlways]
     public class Anchor_PhysicsSim : MonoBehaviour
     {
@@ -18,6 +20,7 @@ namespace Straymode.InGameCode
         [HideInInspector] public bool enablePhysics = false;
         public LayerMask lm;
         public float damage;
+        // Big Bang, but anchor-sized.
         public void StartPhysics() {
             if (!relative)
             {
@@ -54,6 +57,7 @@ namespace Straymode.InGameCode
         public void Wind() => NewMovement.Instance.windState = Mathf.Max(NewMovement.Instance.windState, 0.5f);
 
         // Start is called before the first frame update
+        // Ready, set, go.
         void Start()
         {
             if (!relative)
@@ -94,6 +98,7 @@ namespace Straymode.InGameCode
             }
         }
 
+        // Now you're thinking with portals (and anchors).
         public void OnPortalTraversal(in PortalTravelDetails details)
         {
             Vector3 vec = transform.position;
@@ -103,6 +108,7 @@ namespace Straymode.InGameCode
 
         Vector3 lastPos = new Vector3();
 
+        // CLANG.
         public void Collide(RaycastHit hit, EnemyIdentifier enemy, EnemyIdentifierIdentifier limb)
         {
             if (enemy == null)
@@ -179,6 +185,7 @@ namespace Straymode.InGameCode
             }
         }
 
+        // The point where things stop being alive.
         public void KillPoint()
         {
             if (point)
@@ -195,6 +202,7 @@ namespace Straymode.InGameCode
             }
         }
 
+        // Pull! (Not a clay pigeon, it's an anchor. Bigger.)
         public void Pull()
         {
             pulled++;
@@ -238,6 +246,7 @@ namespace Straymode.InGameCode
 
         float froztime = 0;
 
+        // Freeze! Everybody clap your hands.
         public void Freeze()
         {
             frozen = true;
@@ -255,12 +264,14 @@ namespace Straymode.InGameCode
             transform.Find("anchorFrozen").gameObject.SetActive(true);
         }
 
+        // Let it go, let it go...
         public void Unfreeze()
         {
             frozen = false;
             transform.Find("FreezeEffect").gameObject.SetActive(false);
         }
 
+        // ~170 lines of homemade physics. Newton, Galileo and plonk.
         void FixedUpdate()
         {
             if (!enablePhysics) return;
@@ -432,6 +443,7 @@ namespace Straymode.InGameCode
         }
 
 
+        // Interpretive physics. Like interpretive dance, but with vectors.
         public void PhysInterpret()
         {
             if (stuck) return;
@@ -468,6 +480,7 @@ namespace Straymode.InGameCode
             }
         }
 
+        // Goodbye, cruel world.
         public void OnDestroy()
         {
             KillPoint();
@@ -478,12 +491,14 @@ namespace Straymode.InGameCode
             }
         }
 
+        // Pretty debug lines when selected. Editor eye candy.
         private void OnDrawGizmosSelected()
         {
             if (AlwaysDrawGizmo) return;
             PhysInterpret();
         }
 
+        // Pretty debug lines always. Even more eye candy.
         private void OnDrawGizmos()
         {
             if (!AlwaysDrawGizmo) return;

@@ -1,4 +1,5 @@
-﻿using Randomness;
+﻿// A self-destruct timer, but polite. It just turns itself off and leaves quietly.
+using Randomness;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +11,11 @@ using UnityEngine.Events;
 
 namespace Straymode.InGameCode
 {
+    // Class is in session.
     public class DisableOnTime : MonoBehaviour
     {
         // Token: 0x06001246 RID: 4678 RVA: 0x0009D9CC File Offset: 0x0009BBCC
+        // Once upon a time...
         private void Start()
         {
             if (!this.useAudioLength)
@@ -41,6 +44,7 @@ namespace Straymode.InGameCode
         }
         bool removed = false;
         // Token: 0x06001247 RID: 4679 RVA: 0x0009DA64 File Offset: 0x0009BC64
+        // Removing self. It was nice knowing you.
         private void Remove()
         {
             if (this.affectedByNoCooldowns && NoWeaponCooldown.NoCooldown)
@@ -53,6 +57,7 @@ namespace Straymode.InGameCode
             gameObject.SetActive(false);
         }
 
+        // It's alive! IT'S ALIVE!
         private void OnEnable()
         {
 
@@ -63,6 +68,7 @@ namespace Straymode.InGameCode
             }
         }
 
+        // Lights out.
         private void OnDisable()
         {
         }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿// The Displacement Cannon's ball of chaos. Gets faster the longer you ignore it, like laundry.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +10,7 @@ using static Straymode.MainCode;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // Behold, a class.
     public class VDCProjectile : MonoBehaviour
     {
         [HideInInspector] public int variant;
@@ -22,6 +24,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         Rigidbody rb;
         AudioSource aud;
 
+        // Ready, set, go.
         public void Start()
         {
             rb = GetComponent<Rigidbody>();
@@ -32,11 +35,13 @@ namespace Straymode.InGameCode.CustomProjectiles
             trav.onTravel += OnPortalTraversal;
         }
 
+        // Whoosh.
         public void OnPortalTraversal(in PortalTravelDetails details)
         {
 
         }
 
+        // Contact!
         public void OnTriggerEnter(Collider other)
         {
             EnemyIdentifier eid = null;
@@ -92,6 +97,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // Physics o'clock.
         public void FixedUpdate()
         {
             rb.velocity = transform.forward * speed;
@@ -103,6 +109,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // The heartbeat. Ba-dum.
         public void Update()
         {
             if (variant == 3)
@@ -111,6 +118,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // Gotta go fast.
         public void SpeedIncrease()
         {
             if (speed < maxSpeed)
@@ -118,6 +126,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             else speed = maxSpeed;
         }
 
+        // Goodbye, cruel world.
         public void OnDestroy()
         {
             GameObject exp = Instantiate(explodeEffect, transform.position, transform.rotation);

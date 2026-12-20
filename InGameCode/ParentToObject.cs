@@ -1,8 +1,10 @@
-﻿using UnityEngine;
+﻿// Finds this object a parent. Adoption agency simulator.
+using UnityEngine;
 using static Straymode.MainCode;
 
 namespace Straymode.InGameCode
 {
+    // Class is in session.
     public class ParentToObject : MonoBehaviour
     {
         public string root, children;
@@ -13,6 +15,7 @@ namespace Straymode.InGameCode
         public bool ogUseCN = false;
         public int ogChild = 0;
         // Start is called before the first frame update
+        // We're live!
         void Start()
         {
             if (disableOriginal)

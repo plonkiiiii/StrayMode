@@ -1,10 +1,13 @@
-﻿using UnityEngine;
+﻿// Blood is fuel. Also apparently blood is mud. Wash your hands, V1.
+using UnityEngine;
 
 namespace Straymode.InGameCode
 {
+    // Behold, a class.
     public class GetDirtyWithKills : MonoBehaviour
     {
         SkinnedMeshRenderer smr;
+        // Every frame. Forever. No breaks. Worker's rights for Update() when?
         public void Update()
         {
 

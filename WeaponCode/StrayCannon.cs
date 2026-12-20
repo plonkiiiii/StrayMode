@@ -1,10 +1,12 @@
-﻿using Straymode.InGameCode.CustomProjectiles;
+﻿// The Displacement Cannon. Displaces enemies. Mostly into small pieces.
+using Straymode.InGameCode.CustomProjectiles;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Straymode.WeaponCode
 {
+    // Behold, a class.
     public class StrayCannon : MonoBehaviour
     {
         public int variant = 1;
@@ -24,6 +26,7 @@ namespace Straymode.WeaponCode
         public List<GameObject> activateWhenCharged = new List<GameObject>();
 
         // Start is called before the first frame update
+        // Ready, set, go.
         void Start()
         {
             anim = GetComponentInChildren<Animator>();    
@@ -41,6 +44,7 @@ namespace Straymode.WeaponCode
             }
         }
         WeaponCharges wc;
+        // Painting the cannon. Blue, green or red, the holy trinity.
         public void SetColors()
         {
             foreach (Light light in GetComponentsInChildren<Light>())
@@ -63,6 +67,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // It's alive! IT'S ALIVE!
         public void OnEnable()
         {
             anim = GetComponentInChildren<Animator>();
@@ -79,6 +84,7 @@ namespace Straymode.WeaponCode
             }
             anim.SetBool("NoCharge", !charged);
         }
+        // Taking a little break.
         public void OnDisable()
         {
             if (zooming)
@@ -89,6 +95,7 @@ namespace Straymode.WeaponCode
         }
         bool zooming = false;
         // Update is called once per frame
+        // Every frame. Forever. No breaks. Worker's rights for Update() when?
         void Update()
         {
             if (mat != null && mat.GetColor("_EmissiveColor") != null)

@@ -1,12 +1,15 @@
-﻿using static Straymode.MainCode;
+﻿// A projectile that exists purely to be punched back. Relatable.
+using static Straymode.MainCode;
 using UnityEngine;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // Behold, a class.
     public class CustomParryProjectile : MonoBehaviour
     {
         public GameObject spawnOnParry, explosion;
         public bool destroyOnParry;
+        // Ow. Rude. (Gets punched back at its owner.)
         public void GetParried()
         {
             if (TryGetComponent<Projectile>(out Projectile p))

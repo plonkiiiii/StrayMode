@@ -1,4 +1,5 @@
-﻿using static Straymode.MainCode;
+﻿// The sword. Got reworked to 'increase usage'. Please use the sword. The sword has feelings.
+using static Straymode.MainCode;
 using UnityEngine;
 using System.Collections.Generic;
 using ULTRAKILL.Cheats;
@@ -9,6 +10,7 @@ using Straymode.InGameCode;
 
 namespace Straymode.WeaponCode
 {
+    // Class is in session.
     public class StraySword : MonoBehaviour
     {
         public int variant = 1;
@@ -39,6 +41,7 @@ namespace Straymode.WeaponCode
         public MeshRenderer sawRend;
 
         float timeDisabled, timeSpentDisabled;
+        // Brb.
         void OnDisable()
         {
             if (boosters.Contains(variant))
@@ -50,6 +53,7 @@ namespace Straymode.WeaponCode
             telefragging = false;
         }
 
+        // Lights on.
         void OnEnable()
         {
             timeSpentDisabled = Time.time - timeDisabled;
@@ -80,6 +84,7 @@ namespace Straymode.WeaponCode
 
         ParticleSystem slashPart;
 
+        // Day one. Let's do this.
         void Start()
         {
             if (variant == 1)
@@ -207,6 +212,7 @@ namespace Straymode.WeaponCode
         }
         void OnDestroy() => swords.Remove(this);
         Image chargeFill, chargeFill2;
+        // Sword drip. Yellow, red, whatever matches your outfit.
         void SetColors()
         {
             chargeFill.color = ColorBlindSettings.Instance.variationColors[variant - 1];
@@ -216,6 +222,7 @@ namespace Straymode.WeaponCode
 
         public GameObject overHeatPart;
 
+        // God mode, but only for like half a second. Enjoy it.
         private void MakePlayerInvincible()
         {
             telefragging = true;
@@ -225,6 +232,7 @@ namespace Straymode.WeaponCode
         Material swordMat;
         float speed = 0;
         bool overHeated = false;
+        // ~150 lines of sword thinking per frame. The sword is very thoughtful.
         void Update()
         {
             if(speed < Mathf.Clamp01(NewMovement.Instance.rb.velocity.magnitude / 60f))
@@ -371,6 +379,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // ~350 lines of swinging a sword. Swordsmanship is a lifelong study.
         void Fire(int type = 0)
         {
             if (overHeated && type == 0) return;
@@ -720,6 +729,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Back to factory settings.
         public void Reset()
         {
 

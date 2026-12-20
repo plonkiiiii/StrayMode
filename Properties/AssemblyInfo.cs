@@ -1,4 +1,5 @@
-﻿using System.Resources;
+﻿// Assembly info. The paperwork nobody reads. Hi, you're reading it.
+using System.Resources;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;

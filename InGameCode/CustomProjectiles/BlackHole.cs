@@ -1,10 +1,12 @@
-﻿using static Straymode.MainCode;
+﻿// Black hole sun, won't you come, and swallow every Filth in 0-1.
+using static Straymode.MainCode;
 using UnityEngine;
 using System.Collections.Generic;
 using Interop.std;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // A class act.
     public class BlackHole : MonoBehaviour
     {
         public GameObject sourceWeapon;
@@ -17,6 +19,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         float lastProjDamage = 0;
 
+        // Once upon a time...
         void Start()
         {
             this.environmentMask = LayerMaskDefaults.Get(LMD.Environment);
@@ -38,12 +41,14 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // F in the chat.
         void OnDestroy()
         {
             curHoles.Remove(this);
         }
         public int bounces = 0;
         public Vector3 lastBouncePos;
+        // A black hole that bounces. Physicists are crying somewhere.
         public void Bounce()
         {
             gameObject.layer = LayerMask.NameToLayer("Invincible");
@@ -65,6 +70,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
         }
 
+        // The black hole spits things out now. Hawking radiation, but violent.
         public Vector3 MakeProjectile(Vector3 fallback = default(Vector3))
         {
             GameObject proj = null;
@@ -137,6 +143,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         public bool relayed = false;
         public bool railcannon = false;
 
+        // Passes the hit along. Hot potato, but it's damage.
         public void HitRelay()
         {
             relayed = true;
@@ -159,6 +166,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             Explode();
         }
 
+        // 150 lines of deciding what happens when you touch a black hole. Real answer: you die.
         public void OnTriggerEnter(Collider other)
         {
             if (other.TryGetComponent<StrayProjectile>(out StrayProjectile proj) && proj.canReflect)
@@ -310,6 +318,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         bool plinked = false, charged = false;
         public GameObject plinkObject;
 
+        // Every frame. Forever. No breaks. Worker's rights for Update() when?
         public void Update()
         {
             cd += Time.deltaTime;
@@ -326,6 +335,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                 charged = false;
             }
         }
+        // Charge reset. The black hole needs a nap.
         public void ResetCharge()
         {
             cd = 0.5f;
@@ -333,12 +343,14 @@ namespace Straymode.InGameCode.CustomProjectiles
             charged = true;
         }
         private List<EnemyIdentifier> enemies = new List<EnemyIdentifier>();
+        // Black holes don't explode. This one does. Science is a suggestion.
         public void Explode()
         {
             Instantiate(explosionEffect, transform.position, Quaternion.identity);
             Destroy(this.gameObject);
         }
 
+        // Who's the closest snack?
         public bool GetEnemy(Vector3 pos, out EnemyIdentifier ret)
         {
             List<EnemyIdentifier> toRemove = new List<EnemyIdentifier>();
@@ -409,6 +421,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             return false;
         }
 
+        // Black holes looking for other black holes. Dating app for the void.
         public bool GetNearBH(Vector3 pos, out BlackHole bh)
         {
             foreach (BlackHole hole in curHoles)

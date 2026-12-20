@@ -1,9 +1,11 @@
-﻿using System.Collections;
+﻿// The Minotaur's personal assistant. Forwards every phone call. Takes all the meat.
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Straymode.InGameCode.EnemyCode
 {
+    // A class act.
     public class MinotaurAnimProxy : MonoBehaviour
     {
         public MinotaurChase minotaur;
@@ -13,6 +15,7 @@ namespace Straymode.InGameCode.EnemyCode
         public void HammerSwingStop() => minotaur.HammerSwingStop();
         public void HandBlood() => minotaur.HandBlood();
         public void HandSwing() => minotaur.HandSwing();
+        // Windup... (duck)
         public void HandSwingStart() { minotaur.HandSwingStart(); minotaur.HandSwinging(); }
         public void HandSwingStop() => minotaur.HandSwingStop();
         public void IntroEnd() => minotaur.IntroEnd();

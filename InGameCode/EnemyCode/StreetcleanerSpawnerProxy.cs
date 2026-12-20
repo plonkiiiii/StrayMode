@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Spawns Streetcleaners. Nobody asked for more Streetcleaners. Here they are anyway.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using UnityEngine;
 
 namespace Straymode.InGameCode.EnemyCode
 {
+    // Class is in session.
     public class StreetcleanerSpawnerProxy : MonoBehaviour
     {
 
@@ -15,6 +17,7 @@ namespace Straymode.InGameCode.EnemyCode
         public Transform escapeTarget;
         GameObject instance;
 
+        // Hello again.
         public void OnEnable()
         {
             if (!instance)
@@ -36,6 +39,7 @@ namespace Straymode.InGameCode.EnemyCode
                 instance.SetActive(true);
             }
         }
+        // Brb.
         public void OnDisable()
         {
             if (instance) instance.SetActive(false);

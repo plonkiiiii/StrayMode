@@ -1,18 +1,22 @@
-﻿using System.Collections;
+﻿// Jiggle physics. For an anchor. We are so back.
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Straymode
 {
+    // Behold, a class.
     public class AnchorJiggle : MonoBehaviour
     {
         public bool active = true, moveDirector = true;
         public Transform parent, director;
         Vector3 origRot;
+        // And so it begins.
         private void Start()
         {
             origRot = transform.localEulerAngles;
         }
+        // Jiggle jiggle jiggle. Every frame.
         void Update()
         {
             if (active)

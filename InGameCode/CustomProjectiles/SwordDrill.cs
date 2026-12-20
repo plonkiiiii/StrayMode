@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿// Your drill is the drill that will pierce the heavens. Also Hideous Masses.
+using System.Collections.Generic;
 using UnityEngine;
 using static Straymode.MainCode;
 using Straymode.WeaponCode;
@@ -6,6 +7,7 @@ using ULTRAKILL.Portal;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // A class act.
     public class SwordDrill : MonoBehaviour
     {
         public GameObject sourceWeapon, attachedSound, attachedParticle;
@@ -24,6 +26,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         public StraySword sourceSwd;
 
+        // And so it begins.
         public void Start()
         {
             Invoke("HitAttached", 0f);
@@ -41,11 +44,13 @@ namespace Straymode.InGameCode.CustomProjectiles
             trav.onTravel += OnPortalTraversal;
         }
 
+        // Now you're thinking with portals.
         public void OnPortalTraversal(in PortalTravelDetails details)
         {
 
         }
 
+        // Drill goes brrr while attached.
         public void HitAttached()
         {
             if (embedDamage <= 0) return;
@@ -64,6 +69,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             Invoke("HitAttached", 0.1f);
         }
 
+        // Sparkles! For the drill. The drill deserves sparkles.
         public void AttachedParticle()
         {
             if (embedDamage <= 0) return;
@@ -74,6 +80,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         Rigidbody rb;
         Harpoon harp;
+        // Newton's homework.
         public void FixedUpdate()
         {
             if (attached) 
@@ -140,6 +147,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
         public GameObject breakParticle;
+        // Yank it back out. Dentist simulator.
         public void Pull()
         {
             if (curEnemy != null)
@@ -159,6 +167,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             Destroy(this.gameObject);
         }
 
+        // And then it broke. Like my heart.
         public void Break()
         {
             CancelInvoke("HitAttached");

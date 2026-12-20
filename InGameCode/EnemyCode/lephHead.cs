@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿// A floating head that pukes on you. Peak game design, no notes.
+using System.Collections.Generic;
 using System.Linq;
 using ULTRAKILL.Cheats;
 using UnityEngine;
 
 namespace Straymode.InGameCode.EnemyCode
 {
+    // Class is in session.
     public class lephHead : MonoBehaviour
     {
         public lephBoss boss;
@@ -59,6 +61,7 @@ namespace Straymode.InGameCode.EnemyCode
 
         int exploded = 0;
 
+        // Day one. Let's do this.
         void Start()
         {
             director = new GameObject("lephHeadDirector").transform;
@@ -100,6 +103,7 @@ namespace Straymode.InGameCode.EnemyCode
             rigRoot.SetActive(true);
         }
         bool dying = false;
+        // Tick tock.
         void Update()
         {
             if (eid.health <= 0)
@@ -205,17 +209,20 @@ namespace Straymode.InGameCode.EnemyCode
             }
         }
 
+        // Puke incoming. Brace.
         public void StartPuking()
         {
             n = 0;
             puking = true;
         }
 
+        // The head rests. The head has earned it.
         public void StopAttacking()
         {
             attacking = false;
         }
 
+        // Ready...
         public void PrepareFire(int projectile)
         {
             src.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
@@ -224,6 +231,7 @@ namespace Straymode.InGameCode.EnemyCode
             prepFireParticles[projectile].transform.rotation = headFollower.transform.rotation;
         }
 
+        // ...FIRE.
         public void FireProjectile(int projectile)
         {
             GameObject proj = Instantiate(projectiles[projectile], transform.position, headFollower.transform.rotation * Quaternion.Euler(90f, 0, 0));

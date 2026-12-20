@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Fake Animation Rigging classes so Unity stops yelling. Method acting, but for code.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using UnityEngine;
 
 namespace UnityEngine.Animations.Rigging
 {
+    // Renders bones. Spooky scary skeletons.
     [ExecuteInEditMode]
     [AddComponentMenu("Animation Rigging/Setup/Bone Renderer")]
     [HelpURL("https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.2/manual/RiggingWorkflow.html#bone-renderer-component")]
@@ -15,6 +17,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Shape used by individual bones.
         /// </summary>
+        // Bones come in shapes. Who knew.
         public enum BoneShape
         {
             /// <summary>Bones are rendered with single lines.</summary>
@@ -64,6 +67,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Bone described by two Transform references.
         /// </summary>
+        // Two transforms, holding hands. Adorable.
         public struct TransformPair
         {
             public Transform first;
@@ -109,12 +113,14 @@ namespace UnityEngine.Animations.Rigging
         /// </summary>
         public static OnRemoveBoneRendererCallback onRemoveBoneRenderer;
 
+        // Hello again.
         void OnEnable()
         {
             ExtractBones();
             onAddBoneRenderer?.Invoke(this);
         }
 
+        // Lights out.
         void OnDisable()
         {
             onRemoveBoneRenderer?.Invoke(this);
@@ -123,6 +129,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Invalidate and Rebuild bones and tip bones from Transform references.
         /// </summary>
+        // You are invalid. (Not personally. Just the cache.)
         public void Invalidate()
         {
             ExtractBones();
@@ -131,6 +138,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Resets the BoneRenderer to default values.
         /// </summary>
+        // Have you tried turning it off and on again?
         public void Reset()
         {
             ClearBones();
@@ -139,6 +147,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Clears bones and tip bones.
         /// </summary>
+        // Boneless. Like the pizza.
         public void ClearBones()
         {
             m_Bones = null;
@@ -148,6 +157,7 @@ namespace UnityEngine.Animations.Rigging
         /// <summary>
         /// Builds bones and tip bones from Transform references.
         /// </summary>
+        // Bone extraction. Do not try this at home.
         public void ExtractBones()
         {
             if (m_Transforms == null || m_Transforms.Length == 0)
@@ -201,8 +211,10 @@ namespace UnityEngine.Animations.Rigging
         }
 #endif // UNITY_EDITOR
     }
+    // Holds rig effectors. Very important holding job.
     public interface IRigEffectorHolder { }
 
+    // It's rigged! (The animation, not the game.)
     [DisallowMultipleComponent, AddComponentMenu("Animation Rigging/Setup/Rig")]
     [HelpURL("https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.2/manual/RiggingWorkflow.html#rig-component")]
     public class Rig : MonoBehaviour, IRigEffectorHolder

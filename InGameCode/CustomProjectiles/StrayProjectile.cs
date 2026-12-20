@@ -1,4 +1,5 @@
-﻿using Straymode.InGameCode.CustomProjectiles;
+﻿// The humble bullet. Goes forward, hits thing, has no further ambitions.
+using Straymode.InGameCode.CustomProjectiles;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +8,7 @@ using UnityEngine;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // Class is in session.
     [RequireComponent(typeof(ParryReceiver))]
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(CustomParryProjectile))]
@@ -26,6 +28,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         public bool isMagnetable = false;
 
+        // We're live!
         void Start()
         {
             initialSpeed = speed;
@@ -34,6 +37,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             gameObject.GetOrAddComponent<DestroyOnCheckpointRestart>();
         }
 
+        // Fixed. Not broken. Fixed.
         void FixedUpdate()
         {
             tick++;
@@ -51,11 +55,13 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // Rest in pieces.
         public void OnDestroy()
         {
             Instantiate(breakObject, transform.position, transform.rotation);
         }
 
+        // Knock knock. Who's there? A collider.
         public void OnTriggerEnter(Collider other)
         {
             if (other.TryGetComponent<Breakable>(out Breakable brk) && !brk.unbreakable && brk.weak && !brk.precisionOnly && !brk.specialCaseOnly) brk.ForceBreak();

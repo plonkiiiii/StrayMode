@@ -1,4 +1,5 @@
-﻿using static Straymode.MainCode;
+﻿// Laser gun. Pointed at demons, never at the eyes. Safety first.
+using static Straymode.MainCode;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -7,6 +8,7 @@ using DitzelGames.FastIK;
 
 namespace Straymode.WeaponCode
 {
+    // A class act.
     public class StrayLaserGun : MonoBehaviour
     {
         public int variant = 1;
@@ -46,17 +48,20 @@ namespace Straymode.WeaponCode
 
         int shot;
 
+        // Nap time.
         void OnDisable()
         {
             if(ammo != null)
             ammo.autoRegen = true;
         }
 
+        // Back in action.
         void OnEnable()
         {
             if (charge != null && charge.GetPercentage() == 100) secondaryReady = true;
         }
 
+        // Let there be light.
         void Start()
         {
             if (!charges.ContainsKey("s0ammo"))
@@ -99,6 +104,7 @@ namespace Straymode.WeaponCode
             laserguns.Add(this);
         }
 
+        // Laser light show. Bring sunglasses.
         public void SetColors()
         {
             ammoText.color = ColorBlindSettings.Instance.variationColors[variant - 1];
@@ -131,6 +137,7 @@ namespace Straymode.WeaponCode
         float cd = 0;
         public float Cooldown;
         bool secondaryReady = true;
+        // Called once per frame. Unity said so (it's in the template).
         void Update()
         {
             if (variant != 2)
@@ -215,11 +222,13 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Charging lazer (with a z, for extra power).
         public void ReadyWeapon()
         {
             Ready = true;
         }
 
+        // ~240 lines for one trigger pull. Some lasers just need to talk it out.
         public void Fire(int type = 0)
         {
             if (type == 0)
@@ -463,6 +472,7 @@ namespace Straymode.WeaponCode
             }
         }
         void OnDestroy() => laserguns.Remove(this);
+        // Ctrl+Z, the method.
         public void Reset()
         {
 

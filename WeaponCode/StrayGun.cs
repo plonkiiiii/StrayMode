@@ -1,4 +1,5 @@
-﻿using static Straymode.MainCode;
+﻿// The main Stray gun. Pew pew, but with lore.
+using static Straymode.MainCode;
 using UnityEngine;
 using System.Collections.Generic;
 using Straymode.InGameCode.CustomProjectiles;
@@ -7,6 +8,7 @@ using System.Runtime.ConstrainedExecution;
 
 namespace Straymode.WeaponCode
 {
+    // Class is in session.
     public class StrayGun : MonoBehaviour
     {
         public int variant = 1;
@@ -42,6 +44,7 @@ namespace Straymode.WeaponCode
 
         int environmentMask, hitMask;
 
+        // Hello again.
         void OnEnable()
         {
             if (p0charge != null)
@@ -70,6 +73,7 @@ namespace Straymode.WeaponCode
             Ready = false;
         }
         bool secondaryReady = true;
+        // Once upon a time...
         void Start()
         {
             armguns.Add(this);
@@ -106,6 +110,7 @@ namespace Straymode.WeaponCode
         }
         int secondary = 4;
         bool firing = false;
+        // Are we there yet? Are we there yet? Are we there yet?
         void Update()
         {
             if (curHoles.Count > 0)
@@ -224,6 +229,7 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // It's been an honor.
         void OnDestroy()
         {
             //Log("[Straymode] Object " + this.gameObject + " Got destroyed!", 3);
@@ -231,6 +237,7 @@ namespace Straymode.WeaponCode
             armguns.Remove(this);
         }
 
+        // Pew.
         void Fire(int type = 0, Vector3 overridePos = new Vector3(), Vector3 lookPos = new Vector3(), bool Supercharged = false)
         {
             PlayerAnimations.Instance?.Shoot(0.25f);
@@ -267,11 +274,13 @@ namespace Straymode.WeaponCode
             }
         }
 
+        // Pew (primary).
         public void FirePrimary()
         {
             Fire(0);
         }
 
+        // Pew (but the other button).
         public void FireSecondary()
         {
             if (variant == 1)
@@ -280,6 +289,7 @@ namespace Straymode.WeaponCode
                 ChargeProjectiles_Var2();
         }
 
+        // Charging. Please wait. Your violence is important to us.
         void ChargeProjectiles()
         {
             Fire(1, default, default, false);
@@ -292,6 +302,7 @@ namespace Straymode.WeaponCode
             projectiles.Clear();
         }
 
+        // Charging, variant 2. Same violence, different flavor.
         void ChargeProjectiles_Var2()
         {
             int projs = 1;
@@ -318,16 +329,19 @@ namespace Straymode.WeaponCode
             projectiles.Clear();
         }
 
+        // New game plus.
         public void Reset()
         {
             projectiles.Clear();
         }
 
+        // Locked and loaded.
         public void ReadyWeapon()
         {
             Ready = true;
         }
 
+        // Alt fire ready. Alt+F4 not included.
         public void ReadyAlt()
         {
             altReady = true;

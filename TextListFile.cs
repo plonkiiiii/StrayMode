@@ -1,4 +1,5 @@
-﻿using System;
+﻿// Reads a text file into a list. Groundbreaking. Revolutionary. Necessary.
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,6 +8,7 @@ using static Straymode.MainCode;
 
 namespace Straymode
 {
+    // Behold, a class.
     public class TextListFile
     {
         public string FilePath { get; }
@@ -16,6 +18,7 @@ namespace Straymode
 
         public List<string> TextList { get; private set; }
 
+        // Look, it works. Don't ask.
         public TextListFile(string path, string defaultText, string emptyidtext = "#")
         {
             FilePath = path;
@@ -23,6 +26,7 @@ namespace Straymode
             this.emptyidtext = emptyidtext;
         }
 
+        // Load the file. Pray it exists.
         public void Load()
         {
             if (!File.Exists(FilePath))
@@ -50,6 +54,7 @@ namespace Straymode
             CheckEmpty();
         }
 
+        // Empty? Like my wallet after a Steam sale.
         public bool CheckEmpty()
         {
             bool empty = File.ReadAllText(FilePath) == DefaultText || File.ReadAllText(FilePath) == null || File.ReadAllText(FilePath) == "" || File.ReadAllText(FilePath).Contains(emptyidtext);
@@ -57,6 +62,7 @@ namespace Straymode
             return empty;
         }
 
+        // Marie Kondo'd.
         public void Clear()
         {
             File.WriteAllText(FilePath, emptyidtext + "\n" + DefaultText);
@@ -64,11 +70,13 @@ namespace Straymode
             CheckEmpty();
         }
 
+        // Lines, but listier.
         private List<string> LinesToList(string text)
         {
             return new List<string>(text.Split(new char[] { '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.TrimEnd('\n', '\r')));
         }
 
+        // Reading is fundamental.
         private List<string> ReadFromFile(string path)
         {
             //Log("[Straymode] " + LinesToList(File.ReadAllText(path)), 3);

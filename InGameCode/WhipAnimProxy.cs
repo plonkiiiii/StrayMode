@@ -1,15 +1,19 @@
-﻿using System.Collections;
+﻿// Whiplash middleman. Catches things so you don't have to.
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Straymode.InGameCode
 {
+    // A class act.
     public class WhipAnimProxy : MonoBehaviour
     {
+        // Caught it! Good catch, nice hands.
         public void CatchDone()
         {
             HookArm.instance.CatchOver();
         }
+        // Taking a little break.
         public void OnDisable()
         {
             HookArm.instance.CatchOver();

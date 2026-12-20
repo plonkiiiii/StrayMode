@@ -1,4 +1,5 @@
-﻿using BepInEx;
+﻿// THE file. 6000 lines. Here be dragons, Minotaurs, and a lot of very justified swearing at Hakita.
+using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -37,11 +38,13 @@ using ULTRAKILL.Portal;
 
 namespace Straymode
 {
+    // Name tag for BepInEx. 'Hi my name is STRAYMODE and I will be replacing your entire game today.'
     public static class SMPluginInfo
     {
         public const string guid = "plonk.straymode", modName = "Straymode2", ver = "3.5.0";
     }
 
+    // The main event. Grab a snack, this class is longer than most novels.
     [BepInPlugin(guid, modName, ver)]
     public class MainCode : BaseUnityPlugin
     {
@@ -57,11 +60,13 @@ namespace Straymode
         public static ManualLogSource Loge = new ManualLogSource("Straymode2");
         public static plog.Logger Loge2 = new plog.Logger("Straymode2");
 
+        // Slides into the player's DMs, but on the HUD.
         public static void SendHudMessage(string msg, int delay = 0, bool silent = false)
         {
             MonoSingleton<HudMessageReceiver>.Instance.SendHudMessage(msg, "", "", delay, silent);
         }
 
+        // Unsends the message. 'Sorry, wrong V1.'
         public static IEnumerator ClearHudMessage(float time)
         {
             yield return new WaitForSeconds(time);
@@ -85,6 +90,7 @@ namespace Straymode
             }
         }
 
+        // Reaches into the 74 MB bundle and pulls out a rabbit. Usually.
         public static SceneInstance LoadFromBundle(string name, LoadSceneMode mode = LoadSceneMode.Additive, bool autofill = true)
         {
             return Addressables.LoadSceneAsync(autofill ? ("Assets/formods/straymode/" + name) : (name), mode).WaitForCompletion();
@@ -102,6 +108,7 @@ namespace Straymode
             }
         }
 
+        // Sets the layer on everything, all the way down. Turtles all the way down.
         public static void SetLayerRecursive(GameObject gobject, string layername)
         {
             gobject.layer = LayerMask.NameToLayer(layername);
@@ -116,12 +123,14 @@ namespace Straymode
             }
         }
 
+        // Have you seen my child? About this tall, Transform, answers to its name.
         public static GameObject FindChild(Transform parent, string objPath)
         {
             GameObject child2 = parent.Find(objPath).gameObject;
             return child2;
         }
 
+        // Shake it like a Polaroid picture (the camera, that is).
         public Vector3 Shake(Vector3 originpos, Vector3 pos, float shakeamt)
         {
             Vector3 pos2 = Vector3.zero;
@@ -132,6 +141,7 @@ namespace Straymode
             return pos2;
         }
 
+        // Dear diary, today the mod did something.
         public static void Log(string log, int type = 1, bool plog = false)
         {
             if (!log.ToLower().StartsWith("[straymode] ")) log = "[Straymode] " + log;
@@ -152,11 +162,13 @@ namespace Straymode
             }
         }
 
+        // Layer vs layer. Fight!
         public static bool CompareLayer(LayerMask mask, int layer)
         {
             return mask == (mask | (1 << layer));
         }
 
+        // Which slot is this weapon in? The eternal question.
         public static SlotData GetSlot(int slot)
         {
             int currentSlot = GameProgressSaver.currentSlot;
@@ -175,6 +187,7 @@ namespace Straymode
             return val;
         }
 
+        // Is it even? Is it odd? Mathematicians HATE this one simple trick.
         public static bool IsEven(int value)
         {
             if ((float)value / 2 == Mathf.RoundToInt((float)value / 2) || value == 0)
@@ -184,6 +197,7 @@ namespace Straymode
             return false;
         }
 
+        // Checks if another mod showed up to the party.
         public static bool IsPluginLoaded(string guid)
         {
             if (!Chainloader.PluginInfos.ContainsKey(guid))
@@ -195,10 +209,12 @@ namespace Straymode
         private static AudioMixerGroup mainMixer, SMMixer;
 
         private static Shader MainShader;
+        // Experimental. Read: 'do not touch, might explode'.
         public static void RefreshCatalogExperimental()
         {
             Instance.StartCoroutine(RefreshCatalog());
         }
+        // Refreshes the Addressables catalog. Addressables jank sold separately.
         public static IEnumerator RefreshCatalog()
         {
             string directoryName = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
@@ -237,6 +253,7 @@ namespace Straymode
             {1, new() },
             {2, new() },
         };
+        // Rise and shine, STRAYMODE. Time to replace everything.
         public void Awake()
         {
             if (gameObject != null && gameObject.hideFlags != HideFlags.HideAndDontSave)
@@ -298,6 +315,7 @@ namespace Straymode
 
         static bool GotWeapons;
 
+        // Gotta catch 'em all.
         public static void GetWeapons()
         {
             GotWeapons = true;
@@ -358,6 +376,7 @@ namespace Straymode
             Log("[Straymode] Got prefabs");
         }
 
+        // Like GetWeapons, but commitment-phobic. Just one.
         public static GameObject[] GetWeapon(string key, bool reTry = true)
         {
             if (!Weapons.ContainsKey(key))
@@ -370,6 +389,7 @@ namespace Straymode
             return null;
         }
 
+        // Free weapon! No purchase necessary. Terms and Hell conditions apply.
         public static void GiveWeapon(string wep)
         {
             string pref = "";
@@ -441,6 +461,7 @@ namespace Straymode
 
         private static bool candoshit;
 
+        // And so it begins.
         public void Start()
         {
             Harmony harmony = new Harmony("plonk.straymode");
@@ -465,6 +486,7 @@ namespace Straymode
         static bool replaced = false;
         public static void TheStupidFuckingFlashImageMethod() => NewMovement.Instance.transform.Find("Canvas/HurtScreen/Panel").GetComponent<FlashImage>().Flash(1);
 
+        // 2-4 was too windy. Somebody close the window.
         public static void TurnOff24Wind()
         {
             GameObject m = GetMod("2-4 Mods");//GameObject.Find("2 -4 Mods(Clone)");
@@ -483,6 +505,7 @@ namespace Straymode
 
         public static List<StraymodeTargetable> allTargetables = new List<StraymodeTargetable>();
 
+        // New scene, who dis?
         private void OnSceneChange(Scene scene, LoadSceneMode mode)
         {
             if (!tcenabled) return;
@@ -495,6 +518,7 @@ namespace Straymode
             if (!Debugging) return;
         }
 
+        // Level replacement, part one: the polite wrapper.
         public static void ReplaceLevels()
         {
             if (!SceneHelper.IsPlayingCustom)
@@ -507,6 +531,7 @@ namespace Straymode
             }
         }
 
+        // The ACTUAL level replacement. The other one was a decoy. 600 lines of home renovation.
         public static void RunActualLevelReplacement()
         {
 
@@ -1104,6 +1129,7 @@ namespace Straymode
             }
         }
 
+        // Hide and seek champion. You can disable yourself all you want, I WILL find you.
         public static GameObject FindObjectEvenIfDisabled(string rootName, string objPath = null, int childNum = 0, bool useChildNum = false)
         {
             GameObject obj = null;
@@ -1147,6 +1173,7 @@ namespace Straymode
 
         public static bool DisplayMenuPopup = false;
 
+        // Phones home to ask 'am I out of date?' Like checking your hair in a window.
         public static IEnumerator CheckLatestVersionOnline()
         {
             UnityWebRequest infoReq = new UnityWebRequest("https://raw.githubusercontent.com/plonkiiiii/StraymodeData/main/data");
@@ -1214,6 +1241,7 @@ namespace Straymode
         }
         public static bool spawnedPopup = false;
         static Sprite dwsprite;
+        // Is STRAYMODE on? (It's always on in our hearts.)
         public static void CheckSMEnabled(bool makePopupmakePopup = false)
         {
             if (dwsprite == null)
@@ -1254,6 +1282,7 @@ namespace Straymode
 
         public GameObject superDashHud;
 
+        // Every frame. Every. Single. Frame.
         public void Update()
         {
             if (!candoshit && SceneHelper.CurrentScene == "Main Menu" && SceneHelper.PendingScene != "Main Menu")
@@ -1364,6 +1393,7 @@ namespace Straymode
             }
         }
         public static void CheckSuperDash1Equipped() => CheckSuperDashEquipped(0);
+        // Are you super? Let's check.
         public static void CheckSuperDashEquipped(int var = 0)
         {
             switch (var)
@@ -1386,6 +1416,7 @@ namespace Straymode
         }
 
         public static Dictionary<string, Charge> charges = new Dictionary<string, Charge>(0);
+        // Charge! (Battery, not cavalry.)
         [Serializable]
         public class Charge
         {
@@ -1397,6 +1428,7 @@ namespace Straymode
             public float resetTo;
 
             public Charge cannotAutoWithout;
+            // Trust the process.
             public Charge(float amt, float target, float speed, bool autoRegen, bool resetToZero = false, float resetTo = -1)
             {
                 this.amt = amt;
@@ -1406,26 +1438,31 @@ namespace Straymode
                 this.resetToZero = resetToZero;
                 this.resetTo = resetTo;
             }
+            // Set it and forget it.
             public void SetTo(float percentage)
             {
                 amt = Mathf.Lerp(0, target, percentage / 100);
             }
 
+            // Set it to a value and slightly remember it.
             public void SetToValue(float val)
             {
                 amt = val;
             }
+            // Run, Forrest, run.
             public void Run()
             {
                 if (cannotAutoWithout != null && cannotAutoWithout.GetPercentage() < 95f) return;
                 if (autoRegen)
                     amt = Mathf.MoveTowards(amt, target, Time.deltaTime * speed);
             }
+            // Math class finally paying off.
             public float GetPercentage()
             {
                 return Mathf.Abs(amt / target) * 100;
             }
 
+            // Have you tried turning it off and on again?
             public void Reset(bool noCooldown = false)
             {
                 if (resetTo == -1)
@@ -1453,6 +1490,7 @@ namespace Straymode
 
         public static GameObject clockNoise;
 
+        // Physics time. 50 times a second, the universe is recalculated just for you.
         public void FixedUpdate()
         {
             if (SceneHelper.CurrentScene == "Main Menu" || SceneHelper.PendingScene == "Main Menu")
@@ -1628,6 +1666,7 @@ namespace Straymode
             }
         };
 
+        // What's your name, weapon? ...It's a string. Neat.
         public static bool GetWeaponName(string name, bool shortname = false, bool lookForOverride = false)
         {
             if (!shortname)
@@ -1659,6 +1698,7 @@ namespace Straymode
             return false;
         }
 
+        // Blue, green or red? The real ULTRAKILL personality test.
         public static int GetWeaponVariation(int slot, string weaponName, bool strayGun = false, GameObject weapon = null)
         {
             int var = 1;
@@ -1743,9 +1783,11 @@ namespace Straymode
             return var;
         }
 
+        // Harmony patches, AKA politely duct-taping Hakita's code.
         [HarmonyPatch]
         public class Patches
         {
+            // Mmmmmm. Let's not. The only correct response to most game code.
             [HarmonyPrefix, HarmonyPatch(typeof(Flammable), nameof(Flammable.Update))]
             public static void MmmmmmLetsNotDoThatBuddy(Flammable __instance)
             {
@@ -1755,6 +1797,7 @@ namespace Straymode
                 }
             }
 
+            // Boing.
             [HarmonyPostfix, HarmonyPatch(typeof(Cannonball), nameof(Cannonball.Bounce))]
             public static void BouncePatch(Cannonball __instance)
             {
@@ -1763,6 +1806,7 @@ namespace Straymode
                 __instance.rb.angularVelocity = dir * 5f;
                 __instance.transform.GetChild(0).GetComponent<AudioSource>().pitch += 1;
             }
+            // To infinity and beyond! (The beyond is a wall.)
             [HarmonyPostfix, HarmonyPatch(typeof(Cannonball), nameof(Cannonball.Launch))]
             public static void LaunchPatch(Cannonball __instance)
             {
@@ -1770,6 +1814,7 @@ namespace Straymode
                 __instance.rb.angularVelocity = Vector3.zero;
             }
 
+            // I-frames: the closest thing V1 has to a nap.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(NewMovement), "GetHurt")]
             public static bool DashIFrames(NewMovement __instance, bool invincible, float scoreLossMultiplier = 1f, bool explosion = false, bool instablack = false, float hardDamageMultiplier = 0.35f, bool ignoreInvincibility = false)
@@ -1779,6 +1824,7 @@ namespace Straymode
                 if (telefragging) return false;
                 return true;
             }
+            // New dual wield icon. The old one was fine but this one has DRIP.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(AlwaysLookAtCamera), "LateUpdate")]
             public static void ReplacedualWieldIcon(AlwaysLookAtCamera __instance)
@@ -1812,8 +1858,10 @@ namespace Straymode
                         }
                 }
             }
+            // Fresh paint for the dual wield powerup.
             public class DualWieldNewIcon : MonoBehaviour { }
 
+            // New difficulty just dropped: STRAYMODE. Somewhere between Violent and 'why'.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(DifficultyTitle), "Check")]
             public static bool addStrayModeToDifficulty(DifficultyTitle __instance)
@@ -1864,6 +1912,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // Level icons, now with 100% more Stray.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(LevelSelectPanel), "Setup")]
             public static void SetLevelIcons(LevelSelectPanel __instance)
@@ -1893,6 +1942,7 @@ namespace Straymode
                 }
             }
 
+            // Menu reset. Back to square one. The square is the main menu.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(SaveSlotMenu), "ReloadMenu")]
             [HarmonyPatch(typeof(SaveSlotMenu), "SelectSlot")]
@@ -1905,6 +1955,7 @@ namespace Straymode
                 DisplayMenuPopup = false;
             }
 
+            // Gabe would like a word about this save slot. THY END IS NOW (for the old save slot UI).
             [HarmonyPostfix]
             [HarmonyPatch(typeof(SaveSlotMenu), "OnEnable")]
             static void GabeSlotMaker(SaveSlotMenu __instance)
@@ -1944,6 +1995,7 @@ namespace Straymode
                 __instance.slots = slots.ToArray();
             }
 
+            // Footsteps. Stray has a different walk. Very sassy.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(NewMovement), "Start")]
             private static void MovementSoundPatch(NewMovement __instance)
@@ -2026,6 +2078,7 @@ namespace Straymode
                 CheckSuperDashEquipped();
             }
 
+            // Health bar go up, health bar go down.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(HealthBar), "Update")]
             static bool HealthBarUpdate(HealthBar __instance)
@@ -2130,6 +2183,7 @@ namespace Straymode
                 return false;
             }
 
+            // Parry this, you filthy casual.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(Punch), "ParryProjectile")]
             private static void CustomParries(Punch __instance, Projectile proj)
@@ -2140,6 +2194,7 @@ namespace Straymode
                 }
             }
 
+            // Pickups were broken. Now they're less broken. Progress!
             [HarmonyPrefix]
             [HarmonyPatch(typeof(WeaponPickUp), "GotActivated")]
             public static void FixPickups(WeaponPickUp __instance)
@@ -2214,6 +2269,7 @@ namespace Straymode
                 }
             }
 
+            // Too much health is a real problem. Nobody believes you when you say it, though.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(Bonus), "OnTriggerEnter")]
             public static bool FixOverheal(Bonus __instance, Collider other)
@@ -2268,6 +2324,7 @@ namespace Straymode
                 return false;
             }
 
+            // Hostile takeover of the weapon department.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(GunSetter), "ResetWeapons")]
             public static bool WeaponOverride(GunSetter __instance, bool firstTime = false)
@@ -2376,6 +2433,7 @@ namespace Straymode
                 return false;
             }
 
+            // Freshness was null. Like the milk in my fridge.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(StyleHUD), "Update")]
             public static void NullFreshnessFix(StyleHUD __instance)
@@ -2392,6 +2450,7 @@ namespace Straymode
                 }
             }
 
+            // WeaponOverride, but this time it's personal.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(GunSetter), "ForceWeapon")]
             public static bool ForceWeaponOverride(GunSetter __instance, string weaponName)
@@ -2458,6 +2517,7 @@ namespace Straymode
                 return false;
             }
 
+            // The Revolver Anomaly: sounds like a Bond film, is actually a bug.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(ShopZone), "TurnOff")]
             public static void FixRevolverAnomaly()
@@ -2466,6 +2526,7 @@ namespace Straymode
                     GunSetter.Instance.ResetWeapons();
             }
 
+            // Fists, reset. Knuckles cracked. Ready.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(FistControl), "ResetFists")]
             public static bool resetFistsPatch(FistControl __instance)
@@ -2509,6 +2570,7 @@ namespace Straymode
                 __instance.UpdateFistIcon();
                 return false;
             }
+            // Checking for fists. Yep, still two.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(FistControl), "CheckFist")]
             public static bool checkFistsPatch(FistControl __instance, string name)
@@ -2571,6 +2633,7 @@ namespace Straymode
                 return false;
             }
 
+            // Encore! Encore! (Unlocked for free, don't tell anyone.)
             [HarmonyPrefix]
             [HarmonyPatch(typeof(MenuActSelect), nameof(MenuActSelect.OnEnable))]
             public static void UnlockEncores(MenuActSelect __instance)
@@ -2588,6 +2651,7 @@ namespace Straymode
                 __instance.requiredLevels = 20;
             }
 
+            // HERESY DETECTED. Purging. For the Emperor. Wrong game, same energy.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(LayerSelect), "Awake")]
             public static void RemoveHeresy(LayerSelect __instance)
@@ -2610,6 +2674,7 @@ namespace Straymode
             [HarmonyPostfix]
             [HarmonyPatch(typeof(NewMovement), "Respawn")]
             //[HarmonyPatch(typeof(WeaponCharges), "MaxCharges")]
+            // Resets weapon stuff. 'Stuff' is a technical term.
             public static void ResetWeaponsStuff()
             {
                 if (!tcenabled) return;
@@ -2617,6 +2682,7 @@ namespace Straymode
             }
             [HarmonyPostfix]
             //[HarmonyPatch(typeof(NewMovement), "Respawn")]
+            // ResetWeaponsStuff 2: Electric Boogaloo.
             [HarmonyPatch(typeof(WeaponCharges), "MaxCharges")]
             public static void ResetWeaponsStuff2()
             {
@@ -2624,6 +2690,7 @@ namespace Straymode
                 ResetAllAmmos(false, false);
             }
 
+            // Ammos. Plural of ammo. The English language trembles.
             public static void ResetAllAmmos(bool ResetWeaponsToo = true, bool resetShoCharge = false)
             {
                 if (charges.ContainsKey("anc1charge") && !NoWeaponCooldown.NoCooldown)
@@ -2661,6 +2728,7 @@ namespace Straymode
                 }
             }
 
+            // The 0-1 Thing. We don't talk about the 0-1 Thing.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(PlayerActivator), "OnTriggerEnter")]
             public static void Skip01Thing(PlayerActivator __instance, Collider other)
@@ -2684,6 +2752,7 @@ namespace Straymode
                 }
             }
 
+            // Click. Fixed. Click. Still fixed? Nice.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(RevolverAnimationReceiver), "Click")]
             public static bool ClickFix(RevolverAnimationReceiver __instance)
@@ -2701,6 +2770,7 @@ namespace Straymode
                 return true;
             }
 
+            // Adds weapon scripts. Hands out weapons like candy at Halloween.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(GunControl), "ForceWeapon")]
             public static bool WeaponScriptsAdder(GunControl __instance, GameObject weapon, bool setActive = true)
@@ -2733,6 +2803,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // And this is the 1-1 Thing. Every level gets a Thing.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(CoinActivated), "OnTriggerEnter")]
             public static void Fix11Thing(CoinActivated __instance, Collider other)
@@ -2749,9 +2820,11 @@ namespace Straymode
             }
         }
 
+        // The shop terminal gets a makeover. Same prices, new vibes.
         [HarmonyPatch]
         public class TerminalPatches
         {
+            // New icon, new description, same old violence.
             public static void ReplaceWeaponIconAndDesc(Transform t, string name, string desc, WeaponDescriptor icon, int var, float newFontSize = -1)
             {
                 TextMeshProUGUI nameText = t.GetChild(2).GetComponent<TextMeshProUGUI>();
@@ -2787,6 +2860,7 @@ namespace Straymode
 
             }
 
+            // Fake ID for weapons.
             public static void ReplaceWeaponInfo(Transform t, string name, string desc, GameObject newModel = null)
             {
                 Transform varInfoHolder = t.parent.parent.parent;
@@ -2805,6 +2879,7 @@ namespace Straymode
                 mainWindow.Find("Preview Window/Weapon Model").gameObject.SetActive(false);
             }
 
+            // Photoshop, but in C#.
             public static void ApplyModificationToIcon(Transform t, string name = "???", Transform descTransform = null, Sprite icon = null, string desc = "")
             {
                 t.Find("Equipment").GetComponent<RectTransform>().offsetMax = new Vector2(-255, -10);
@@ -2826,6 +2901,7 @@ namespace Straymode
                 descTransform.Find("Panel/Purchase Button").gameObject.SetActive(false);
             }
 
+            // Got some rare things on sale, stranger!
             [HarmonyPrefix, HarmonyPatch(typeof(ShopZone), nameof(ShopZone.Start))]
             public static void WaresPatch(ShopZone __instance)
             {
@@ -2875,6 +2951,7 @@ namespace Straymode
 
             }
 
+            // 200+ lines of flavor text. Somebody's a writer.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(VariationInfo), "Start")]
             public static void ChangeWeaponDescriptions(VariationInfo __instance)
@@ -3104,6 +3181,7 @@ namespace Straymode
                 }
             }
 
+            // What's in a name? A weapon by any other name would still explode you.
             public static void ReplaceWeaponName(TextMeshProUGUI nameText)
             {
                 if (!tcenabled) return;
@@ -3161,6 +3239,7 @@ namespace Straymode
                 }
             }
 
+            // Renaming categories. Marie Kondo would be proud.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(ShopCategory), "CheckGear")]
             public static void ChangeCategoryNames(ShopCategory __instance)
@@ -3186,6 +3265,7 @@ namespace Straymode
                 }
             }
 
+            // The info thingy. Updated. Thingily.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(EnemyInfoPage), "Start")]
             public static void UpdateInfoThingy(EnemyInfoPage __instance)
@@ -3242,6 +3322,7 @@ namespace Straymode
             }
             public static int gabrielsPlaceInTheSpawnerArmMenu;
             public static SpawnableObject gabe;
+            // Replaces things. Which things? Yes.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(SpawnMenu), "CreateButtons")]
             public static void ReplaceThings(SpawnMenu __instance, ref SpawnableObject[] list)
@@ -3307,6 +3388,7 @@ namespace Straymode
             }
         }
 
+        // Tip of the day: the Stray does not need to eat. You, however, do. Go eat.
         [HarmonyPatch]
         public class TipsOfTheDay
         {
@@ -3323,6 +3405,7 @@ namespace Straymode
                 { "Endless","If blown too far off the arena, <color=#44FF45>OVERCHARGE</color>'s alt-fire or whiplashing thrown <color=#00ffff>ANCHOR</color>s are good ways to get back."},
             };
 
+            // The tips were broken. Tip: fix the tips.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(ShopZone), "Start")]
             public static void TipsFix(ShopZone __instance)
@@ -3340,6 +3423,7 @@ namespace Straymode
             }
         }
 
+        // Puts a big 'SHOOT ME' sign on stuff.
         public class StraymodeTargetable : MonoBehaviour
         {
             public EnemyIdentifier eid;
@@ -3352,6 +3436,7 @@ namespace Straymode
 
             CameraController cc;
 
+            // 50 times a second, like clockwork.
             public void FixedUpdate()
             {
                 bool flag = true;
@@ -3414,37 +3499,45 @@ namespace Straymode
                 }
             }
 
+            // Welcome to the hit list!
             public void AddToTargetables()
             {
                 if (!allTargetables.Contains(this)) allTargetables.Add(this);
             }
+            // Taken off the hit list. Witness protection.
             public void RemoveFromTargetables()
             {
                 if (allTargetables.Contains(this)) allTargetables.Remove(this);
             }
 
+            // Hello world.
             public void OnEnable()
             {
                 cc = CameraController.Instance;
                 AddToTargetables();
             }
+            // Once upon a time...
             public void Start()
             {
                 AddToTargetables();
             }
+            // Goodbye world. (Temporarily.)
             public void OnDisable()
             {
                 AddToTargetables();
             }
+            // Goodbye world. (Permanently.)
             public void OnDestroy()
             {
                 AddToTargetables();
             }
         }
 
+        // Auto aim, for the 'I can't aim but I can vibe' players.
         [HarmonyPatch]
         public class AutoAimPatches
         {
+            // Types of targets. Enemy, also enemy, and orb (which auto-aim ignores, see README).
             public enum TargetType
             {
                 None = 0,
@@ -3453,6 +3546,7 @@ namespace Straymode
                 Grenade = 3,
             }
 
+            // CFT. Nobody knows what CFT stands for. It is ancient knowledge.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(CameraFrustumTargeter), "Update")]
             public static bool CFTUpdate(CameraFrustumTargeter __instance)
@@ -3513,6 +3607,7 @@ namespace Straymode
                 s.IsAutoAimed = true;
                 return false;
             }
+            // The auto aim thing. Aims automatically. Thingily.
             [HarmonyPrefix, HarmonyPatch(typeof(EnemyIdentifier), nameof(EnemyIdentifier.Start))]
             public static void AutoAimThing(EnemyIdentifier __instance)
             {
@@ -3552,6 +3647,7 @@ namespace Straymode
                     }
                 }
             }
+            // Magic happens here.
             [HarmonyPrefix, HarmonyPatch(typeof(Grenade), nameof(Grenade.Start))]
             public static void AutoAimThing(Grenade __instance)
             {
@@ -3559,6 +3655,7 @@ namespace Straymode
                 __instance.GetOrAddComponent<StraymodeTargetable>().gren = __instance;
             }
 
+            // Pooop. Three o's. A method name for the ages. Do not rename.
             [HarmonyPrefix, HarmonyPatch(typeof(EnemyIdentifier), nameof(EnemyIdentifier.Death))]
             [HarmonyPatch(new Type[1] { typeof(bool) })]
             public static void Pooop(EnemyIdentifier __instance)
@@ -3572,9 +3669,11 @@ namespace Straymode
             }
         }
 
+        // Enemies, but now they've been to the STRAYMODE gym.
         [HarmonyPatch]
         public class EnemyPatches
         {
+            // A heartfelt message to the Zap. Read the name. Feel the history.
             [HarmonyPrefix, HarmonyPatch(typeof(EnemyIdentifier), nameof(EnemyIdentifier.Zap))]
             public static bool FuckYouZap(ref Vector3 position, ref float damage, ref List<GameObject> alreadyHitObjects, ref GameObject sourceWeapon, ref EnemyIdentifier sourceEid, ref Water sourceWater, ref bool waterOnly)
             {
@@ -3676,6 +3775,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // Double the guns, double the... fixes.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(EnemyIdentifier), "DeliverDamage")]
             public static void DualDamageFix(EnemyIdentifier __instance, ref GameObject target, ref Vector3 force, ref Vector3 hitPoint, ref float multiplier, ref bool tryForExplode, ref float critMultiplier, ref GameObject sourceWeapon, ref bool ignoreTotalDamageTakenMultiplier,ref bool fromExplosion)
@@ -3691,6 +3791,7 @@ namespace Straymode
                 }
             }
             // VITTU
+            // LateUpdate was late. Fixed it. Now it's fashionably late.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(V2), "LateUpdate")]
             private static bool LateUpdateFix(V2 __instance)
@@ -3763,6 +3864,7 @@ namespace Straymode
                 return false;
             }
 
+            // Swordsy got too strong. Swordsy has been put on a diet.
             [HarmonyPrefix, HarmonyPatch(typeof(V2), nameof(V2.SetSpeed))]
             public static bool NerfSwordsy(V2 __instance)
             {
@@ -3828,6 +3930,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // JEEZ, SLOW DOWN. Even code needs a breather.
             [HarmonyPrefix, HarmonyPatch(typeof(Coin), nameof(Coin.EnemyReflect))]
             public static bool SlowDownJeez(Coin __instance)
             {
@@ -3922,6 +4025,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // Longest method name in the codebase. Possibly in modding history. It's not a name, it's a diary entry. Hang in there, plonk.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(V2), "Awake")]
             private static void ReplaceFuckingModelBecauseICantReplaceTheStupidFuckingRoomInFuckingFourDashFourClairDesoleilLevelIFuckingHateMakingUltrakillModsPleaseFuckingKillMe(V2 __instance)
@@ -3959,6 +4063,7 @@ namespace Straymode
                     s.GetComponent<Machine>().anim = model.GetComponent<Animator>();
                 }
             }
+            // Self-aware villain arc, now in method form.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(V2), "Start")]
             public static void InstantlyFuckingEnrageV2InFourDashFourClairDeSoleilBecauseIFuckingHatePeopleEnjoyingMyMod(V2 __instance)
@@ -3967,6 +4072,7 @@ namespace Straymode
                 if (SceneHelper.CurrentScene == "Level 4-4")
                     __instance.Enrage();
             }
+            // The rocket launcher was off-key. Now it sings in tune.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(EnemyRevolver), "Update")]
             public static bool RocketLauncherPitchFix(EnemyRevolver __instance)
@@ -3992,6 +4098,7 @@ namespace Straymode
                 return false;
             }
             // MINNOWS
+            // PHASE TWO. Cue the dramatic music.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(MinosBoss), "Start")]
             private static void phase2Start(MinosBoss __instance)
@@ -4007,6 +4114,7 @@ namespace Straymode
                 }
 
             }
+            // Changing the phase change. Change-ception.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(MinosBoss), "PhaseChange")]
             private static bool phaseChangeChange(MinosBoss __instance, int targetPhase)
@@ -4026,6 +4134,7 @@ namespace Straymode
                 }
                 return true;
             }
+            // Minos gets a patch. JUDGEMENT (has been rebalanced).
             [HarmonyPostfix]
             [HarmonyPatch(typeof(MinosBoss), "Update")]
             private static void UpdatePatchForMinos(MinosBoss __instance)
@@ -4048,6 +4157,7 @@ namespace Straymode
                     GetMod("2-4 Mods").transform.Find("WeatherEffect").GetComponent<AudioSource>().volume = Mathf.MoveTowards(GetMod("2-4 Mods").transform.Find("WeatherEffect").GetComponent<AudioSource>().volume, 0.5f, Time.deltaTime);
                 }
             }
+            // The method name says it all. We trust the method name.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(ScatterRigidbodies), "Start")]
             public static void ThisIsAStupidFuckingPatch()
@@ -4062,6 +4172,7 @@ namespace Straymode
                 }
             }
             // FERRYWOMAN
+            // Sets the Ferryman's material. With feeling.
             public class FuckingFerrymanMaterialSetter : MonoBehaviour
             {
                 SkinnedMeshRenderer meshrenderer;
@@ -4071,6 +4182,7 @@ namespace Straymode
                     { "Oar" , FetchFromBundle<Material>("Enemies/Ferry2/Oar.mat", true) },
                 };
 
+                // Let there be light.
                 public void Start()
                 {
                     meshrenderer = GetComponent<SkinnedMeshRenderer>();
@@ -4082,6 +4194,7 @@ namespace Straymode
                         skull.transform.localRotation = Quaternion.Euler(-110, 90, -90);
                     }
                 }
+                // Fixed. Not broken. Fixed.
                 public void FixedUpdate()
                 {
                     for (int i = 0; i < meshrenderer.materials.Length; i++)
@@ -4108,6 +4221,7 @@ namespace Straymode
                     }
                 }
             }
+            // Patience is a virtue. Unless you're V1.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(Ferryman), "OnEnable")]
             public static void DelayEnd(Ferryman __instance)
@@ -4120,6 +4234,7 @@ namespace Straymode
                     }
                 }
             }
+            // Every death deserves a cutscene. Thing.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(Ferryman), "OnDeath")]
             public static void MakeDeathCutsceneThing(Ferryman __instance)
@@ -4141,8 +4256,10 @@ namespace Straymode
                 }
             }
 
+            // Yoink, nice cloak. Ferryman won't be needing it.
             public class FerrymanCloakPickUp : MonoBehaviour
             {
+                // Day one. Let's do this.
                 public void Start()
                 {
                     if (GameProgressSaver.CheckGear("beam0") > 0)
@@ -4150,6 +4267,7 @@ namespace Straymode
                         Destroy(gameObject);
                     }
                 }
+                // Something walked in. Somebody grab the bouncer.
                 public void OnTriggerEnter(Collider other)
                 {
                     if (other.CompareTag("Player") && GameProgressSaver.CheckGear("beam0") == 0)
@@ -4166,6 +4284,7 @@ namespace Straymode
                 }
             }
             // Monotaur
+            // Out with the old Minotaur...
             [HarmonyPostfix, HarmonyPatch(typeof(MinotaurChase), nameof(MinotaurChase.Start))]
             public static void ReplaceMinotaur(MinotaurChase __instance)
             {
@@ -4181,6 +4300,7 @@ namespace Straymode
                 a.gameObject.SetActive(false);
             }
 
+            // ...and in with the even older Minotaur? ReplaceMinotaur, the sequel.
             [HarmonyPostfix, HarmonyPatch(typeof(Minotaur), nameof(Minotaur.Start))]
             public static void ReplaceMinotaur2(Minotaur __instance)
             {
@@ -4195,6 +4315,7 @@ namespace Straymode
                 a.gameObject.SetActive(false);
             }
 
+            // Minotaur was doing the robot. Fixed.
             [HarmonyPrefix, HarmonyPatch(typeof(MinotaurChase), nameof(MinotaurChase.GetValues))]
             public static bool FixMinotaurAnim(MinotaurChase __instance)
             {
@@ -4215,6 +4336,7 @@ namespace Straymode
                 __instance.SetSpeed();
                 return false;
             }
+            // Now he hurts correctly. Physiotherapy for meat bulls.
             [HarmonyPrefix, HarmonyPatch(typeof(Minotaur), nameof(Minotaur.GetValues))]
             public static bool FixMinotaurHurtAnim(Minotaur __instance)
             {
@@ -4248,9 +4370,11 @@ namespace Straymode
             }
         }
 
+        // Style meter, but STYLISH-ER.
         [HarmonyPatch]
         public static class StylePatches
         {
+            // ~380 lines of deciding how cool that kill was. Fashion police for violence.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(StyleCalculator), "HitCalculator")]
             public static bool HitCalcPatch(StyleCalculator __instance, string hitter, string enemyType, string hitLimb, bool dead, EnemyIdentifier eid = null, GameObject sourceWeapon = null)
@@ -4631,9 +4755,11 @@ namespace Straymode
             }
         }
 
+        // Whiplash patches. Get over here, but make it fashion.
         [HarmonyPatch]
         public static class HookArmPatches
         {
+            // New hook arm. The old one had a hook. This one also has a hook.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(HookArm), "Start")]
             public static void ReplaceHookArm(HookArm __instance)
@@ -4667,6 +4793,7 @@ namespace Straymode
                     s.inspectLr.widthMultiplier *= 2;
                 }
             }
+            // An all-caps open letter to Hakita, filed as a method name. ~150 lines of pure suffering. Respect.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(HookArm), "Update")]
             public static bool HAKITAIFUCKINGHATEYOUCANYOUPLEASESTOPHARDCODINGRANDOMSHITTODORANDOMOTHERSHITIMTRYINGTOMODYOURFUCKINGGAMEYOUFUCK(HookArm __instance)
@@ -4821,6 +4948,7 @@ namespace Straymode
                 }
                 return false;
             }
+            // Part 2. The saga continues.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(HookArm), "StopThrow")]
             public static bool FixingHakitaStupidHardcodedShitPart2(HookArm __instance, float animationTime = 0f, bool sparks = false)
@@ -4882,6 +5010,7 @@ namespace Straymode
                 return false;
             }
 
+            // Part 3 of the trilogy, and ~800 lines long. Peter Jackson would be proud.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(HookArm), "FixedUpdate")]
             public static bool FixFuckingStupidWhiplashShit3(HookArm __instance)
@@ -5696,10 +5825,12 @@ namespace Straymode
             }
         }
 
+        // V1 takes dance lessons.
         [HarmonyPatch]
         public static class PlayerAnimPatches
         {
 
+            // You spin me right round, baby, right round. Not anymore.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(PlayerAnimations), nameof(PlayerAnimations.LateUpdate))]
             public static void FixRotationJank(PlayerAnimations __instance)
@@ -5710,6 +5841,7 @@ namespace Straymode
                 }
             }
 
+            // New animator, who dis.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(PlayerAnimations), nameof(PlayerAnimations.Start))]
             public static void ReplaceAnimator(PlayerAnimations __instance)
@@ -5730,6 +5862,7 @@ namespace Straymode
                 SetLayerRecursive(__instance.gameObject, LayerMask.LayerToName(__instance.gameObject.layer));
             }
 
+            // Weapon fixed. Update successful. Please do not touch.
             [HarmonyPrefix, HarmonyPatch(typeof(PlayerAnimations), nameof(PlayerAnimations.UpdateWeapon))]
             [HarmonyPatch(new Type[] { })]
             public static bool UpdateWeaponFix(PlayerAnimations __instance)
@@ -5756,6 +5889,7 @@ namespace Straymode
                 return false;
             }
 
+            // Swaps fists. Bring your own knuckles.
             [HarmonyPrefix, HarmonyPatch(typeof(PlayerAnimations), nameof(PlayerAnimations.Punch))]
             public static void PunchFistChange(PlayerAnimations __instance, float speed = 1)
             {
@@ -5777,9 +5911,11 @@ namespace Straymode
             }
         }
 
+        // It's-a me, V1! (5-S platformer patches.)
         [HarmonyPatch]
         public static class PlatformerPatches
         {
+            // No more spinning. The spinzone has been decommissioned.
             [HarmonyPrefix]
             [HarmonyPatch(typeof(SpinZone), nameof(SpinZone.OnEnable))]
             public static void SpinzoneRemove(SpinZone __instance)
@@ -5790,17 +5926,20 @@ namespace Straymode
                 Destroy(__instance);
             }
 
+            // ...and replaced with a NEW spinzone. Spin is eternal.
             public class StraySpinZone : MonoBehaviour 
             {
                 List<EnemyIdentifier> hitEnemies = new List<EnemyIdentifier>();
                 public bool interactedWithItem;
                 public GameObject spinSound;
+                // Nap time.
                 public void OnDisable()
                 {
                     this.interactedWithItem = false;
                     hitEnemies.Clear();
                 }
 
+                // It's alive! IT'S ALIVE!
                 public void OnEnable()
                 {
                     if (MonoSingleton<FistControl>.Instance.heldObject)
@@ -5809,6 +5948,7 @@ namespace Straymode
                     }
                 }
 
+                // You have entered the danger zone.
                 public void OnTriggerEnter(Collider other)
                 {
                     if (other.gameObject.layer == 10 || other.gameObject.layer == 11)
@@ -5870,6 +6010,7 @@ namespace Straymode
                     }
                 }
 
+                // Spin to win. The enemy does not win.
                 public void SpinEnemy(EnemyIdentifier eid)
                 {
                     if (hitEnemies.Contains(eid)) return;
@@ -5884,6 +6025,7 @@ namespace Straymode
                 }
             }
 
+            // Two more hits. Hit, hit. Done.
             [HarmonyPostfix]
             [HarmonyPatch(typeof(PlatformerMovement), nameof(PlatformerMovement.Respawn))]
             [HarmonyPatch(typeof(PlatformerMovement), nameof(PlatformerMovement.OnEnable))]
@@ -5897,6 +6039,7 @@ namespace Straymode
             }
 
 
+            // Plastic surgery for 3D models.
             [HarmonyPrefix, HarmonyPatch(typeof(PlatformerMovement), nameof(PlatformerMovement.Start))]
             public static bool ReplaceModel(PlatformerMovement __instance)
             {
@@ -5929,6 +6072,7 @@ namespace Straymode
                 return false;
             }
 
+            // A personal message to some wings. The wings know what they did.
             [HarmonyPrefix, HarmonyPatch(typeof(PlatformerMovement), nameof(PlatformerMovement.UpdateWings))]
             public static bool FuckYouAndYourStupidWings(PlatformerMovement __instance)
             {
@@ -5937,9 +6081,11 @@ namespace Straymode
             }
         }
 
+        // Cyber Grind: the treadmill of violence, now with Stray.
         [HarmonyPatch]
         public static class CybergrindPatches
         {
+            // Adds STRAYMODE things to the Grind. Things!
             [HarmonyPrefix, HarmonyPatch(typeof(DirectoryTreeBrowser<AssetReferenceSoundtrackSong>), nameof(DirectoryTreeBrowser<AssetReferenceSoundtrackSong>.Awake))]
             public static void AddStraymodeThings(DirectoryTreeBrowser<AssetReferenceSoundtrackSong> __instance)
             {

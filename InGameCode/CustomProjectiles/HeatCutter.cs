@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿// Hot knife, meet butter. The butter is a Stalker.
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using ULTRAKILL.Portal;
 using UnityEngine;
@@ -6,6 +7,7 @@ using static Straymode.MainCode;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
+    // Class is in session.
     public class HeatCutter : MonoBehaviour
     {
         public LineRenderer baseRend;
@@ -15,6 +17,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         public float damageLossPerEnemy;
         public float speed;
 
+        // Toasty.
         public static async void BurnEnemy(EnemyIdentifier eid, float fuel, float oil = 1f)
         {
             bool flag = false;
@@ -32,6 +35,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             eid.TryIgniteGasoline();
         }
 
+        // Step 1: oil. Step 2: fire. Step 3: profit.
         public static void OilEnemy(EnemyIdentifier eid, float fuel, bool additive = false)
         {
             if(additive) { eid.AddFlammable(fuel); return; }
@@ -43,6 +47,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             }
         }
 
+        // How much fuel do we have? Better check before the road trip.
         public static float GetAvgFuel(EnemyIdentifier eid)
         {
             List<float> fuels = new();
@@ -68,6 +73,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         /// <param name="cutPoint">The cutting plane's position, make sure all corrdinates are in the same space (world space or local space)</param>
         /// <param name="cutNormal">The cutting plane's normal direction</param>
         /// <returns>A list of intersection positions</returns>
+        // Actual geometry. In a mod. A math teacher somewhere just smiled.
         private List<Vector3> EdgePlaneIntersection(int[] tris, Vector3[] verts, Vector3 cutPoint, Vector3 cutNormal)
         {
             List<Vector3> hitPoints = new();
@@ -133,6 +139,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         Collider _col;
 
 
+        // Let there be light.
         public void Start()
         {
             SimplePortalTraveler s = this.GetOrAddComponent<SimplePortalTraveler>();
@@ -140,6 +147,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             s.SetType(PortalTravellerType.PLAYER_PROJECTILE);
         }
 
+        // Physics o'clock.
         public void FixedUpdate()
         {
             rb.velocity = transform.forward * speed;
@@ -189,6 +197,7 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         bool hasHitProjectile;
 
+        // Something touched me. Ew.
         public void OnTriggerEnter(Collider other)
         {
             if (other.TryGetComponent<Projectile>(out Projectile projectile)) 
