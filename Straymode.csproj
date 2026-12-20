@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  
+  <PropertyGroup>
+    <AssemblyName>Straymode2</AssemblyName>
+
+    <LangVersion>11</LangVersion>
+    <DebugType>embedded</DebugType>
+    <RootNamespace>Straymode</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TargetFramework>netstandard2.1</TargetFramework>
+
+    <!-- Resources so nuget can find BepInEx and Unity. -->
+    <RestoreAdditionalProjectSources>
+      https://nuget.bepinex.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <!-- Paths n shi -->
+  <PropertyGroup>
+    <ManagedPath>C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed</ManagedPath>
+    <PluginCopyPaths>
+      C:\Users\borislav\AppData\Roaming\r2modmanPlus-local\ULTRAKILL\profiles\Default\BepInEx\plugins\plonk-StrayMode;
+      C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL\RocketGatling\Straymode2\plonk-Straymode
+    </PluginCopyPaths>
+  </PropertyGroup>
+ 
+  <ItemGroup>
+    <!-- Creates a list from the PluginCopyPaths. -->
+    <m_PluginCopyPaths Include="$(PluginCopyPaths)" />
+    
+    <!-- Nuget Packages -->
+    <PackageReference Include="HarmonyX" Version="2.9.0" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="UnityEngine.Modules" Version="2022.3.29" IncludeAssets="compile" />
+
+    <!-- Game Assemblies -->
+    <Reference Include="Assembly-CSharp_publicized">
+      <HintPath>$(ManagedPath)\publicized_assemblies\Assembly-CSharp_publicized.dll</HintPath>
+    </Reference>
+    <Reference Include="Facepunch.Steamworks.Win64">
+      <HintPath>$(ManagedPath)\Facepunch.Steamworks.Win64.dll</HintPath>
+    </Reference>
+    <Reference Include="NewBlood.DomainReloading">
+      <HintPath>$(ManagedPath)\NewBlood.DomainReloading.dll</HintPath>
+    </Reference>
+    <Reference Include="NewBlood.EngineInterop">
+      <HintPath>$(ManagedPath)\NewBlood.EngineInterop.dll</HintPath>
+    </Reference>
+    <Reference Include="NewBlood.LegacyInput">
+      <HintPath>$(ManagedPath)\NewBlood.LegacyInput.dll</HintPath>
+    </Reference>
+    <Reference Include="plog">
+      <HintPath>$(ManagedPath)\plog.dll</HintPath>
+    </Reference>
+    <Reference Include="PrivateAPIEditorBridge.Core">
+      <HintPath>$(ManagedPath)\PrivateAPIEditorBridge.Core.dll</HintPath>
+    </Reference>
+
+    <!-- Extra Unity Assemblies -->
+    <Reference Include="Unity.Addressables">
+      <HintPath>$(ManagedPath)\Unity.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.AI.Navigation">
+      <HintPath>$(ManagedPath)\Unity.AI.Navigation.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Animation.Rigging">
+      <HintPath>$(ManagedPath)\Unity.Animation.Rigging.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(ManagedPath)\Unity.InputSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>$(ManagedPath)\Unity.ResourceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedPath)\UnityEngine.UI.dll</HintPath>
+    </Reference>
+	<Reference Include="Unity.TextMeshPro">
+      <HintPath>$(ManagedPath)\Unity.TextMeshPro.dll</HintPath>
+	</Reference>
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="Build">
+    <!-- Copies the DLLs to the plugin folders :3 -->
+    <Message Text="Copying DLL to %(m_PluginCopyPaths.Identity)..." Importance="high" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="%(m_PluginCopyPaths.Identity)" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" />
+  </Target>
+  
+</Project>

@@ -1,0 +1,7 @@
+{
+    "name": "StrayMode",
+    "version_number": "3.5.0",
+    "website_url": "https://discord.gg/6PP8NdjdbH",
+    "description": "In-Development \"Playable enemy\" Ultrakill mod about being, well, a Stray.",
+    "dependencies": [ "BepInEx-BepInExPack-5.4.2304" ]
+}

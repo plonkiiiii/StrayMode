@@ -1,0 +1,7 @@
+.vs/
+.git/
+obj/*
+bin/*
+oldicons/*
+*.sln
+*.lnk
