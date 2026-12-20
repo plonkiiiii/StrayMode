@@ -11,6 +11,7 @@
 - Added Anchor riding (using the Whiplash on thrown or frozen anchors)<br>
 - Added Wind state to Overcharge Machineshotgun Alt-Fire<br>
 - Fixed a small hole in 0-S<br>
+- Fixed a crash caused by SpawnerArmExtras calling a method that makes Straymode load objects while the menu is still loading, which, due to Addressables jank, makes the game crash.<br>
 </details>
 <details>
 <summary>3.0.2-6</summary>
