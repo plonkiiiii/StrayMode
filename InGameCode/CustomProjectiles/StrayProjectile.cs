@@ -16,7 +16,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         float initialSpeed;
         public float damage = 1.5f;
         public string hitter = "revolver";
-        public GameObject breakObject;
+        public GameObject breakObject, boingObject;
         [HideInInspector] public List<EnemyIdentifier> hitEnemies = new List<EnemyIdentifier>();
         [HideInInspector] public GameObject sourceWeapon;
         Rigidbody rb;
@@ -47,6 +47,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                 {
                     rb.velocity = Vector3.Reflect(rb.velocity, hitInfo.normal);
                     transform.forward = rb.velocity.normalized;
+                    Instantiate(boingObject, transform.position, transform.rotation);
                 }
             }
         }
