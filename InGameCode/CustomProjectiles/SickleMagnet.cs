@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using ULTRAKILL.Cheats;
 using UnityEngine;
 
 namespace Straymode.InGameCode.CustomProjectiles
@@ -25,6 +26,8 @@ namespace Straymode.InGameCode.CustomProjectiles
 
         bool canBeep = true;
 
+        public static SickleMagnet curMagnet;
+
         public void Start()
         {
             this.environmentMask = LayerMaskDefaults.Get(LMD.Environment);
@@ -32,7 +35,22 @@ namespace Straymode.InGameCode.CustomProjectiles
 
             rb = GetComponent<Rigidbody>();
             col = rb.GetComponent<Collider>();
-            
+
+            if (curMagnet != null)
+                curMagnet.lifetime = 0;
+            curMagnet = this;
+
+            InvokeRepeating("ReflectCaught", 1f, 1f);
+        }
+
+        public void ReflectCaught()
+        {
+            foreach (StrayProjectile proj in caught)
+            {
+                if (!proj) continue;
+                proj.transform.forward = -(proj.transform.position - transform.position).normalized;
+                proj.transform.position = transform.position + (proj.transform.position - transform.position).normalized * (catchRange-0.5f);
+            }
         }
 
         public void FixedUpdate()
@@ -52,6 +70,10 @@ namespace Straymode.InGameCode.CustomProjectiles
             else
             {
                 lifetime -= Time.fixedDeltaTime * decayByWeight.Evaluate(Mathf.Min(caught.Count, decayByWeight.keys[decayByWeight.keys.Length-1].time));
+                if (NoWeaponCooldown.NoCooldown && lifetime < 1)
+                {
+                    lifetime = 2;
+                }
                 if(!canBeep)
                     canBeep = lifetime % 1 > 0.5f;
                 if(canBeep && lifetime % 1 <= 0.5f)
@@ -74,13 +96,25 @@ namespace Straymode.InGameCode.CustomProjectiles
                 foreach (StrayProjectile proj in caught)
                 {
                     if (!proj) continue;
-                    proj.transform.forward = Vector3.ProjectOnPlane(proj.transform.forward, (proj.transform.position - transform.position).normalized);
                     if (Vector3.Distance(proj.transform.position, transform.position) > catchRange)
                     {
+                        proj.transform.forward = Vector3.ProjectOnPlane(proj.transform.forward, (proj.transform.position - transform.position).normalized);
                         proj.transform.position = transform.position + (proj.transform.position - transform.position).normalized * catchRange;
                     }
+                    if (Mathf.Abs(proj.transform.position.y - transform.position.y) > catchRange*0.33f)
+                    {
+                        proj.transform.position = new(proj.transform.position.x, transform.position.y + (proj.transform.position.y > transform.position.y ? catchRange * 0.33f : -catchRange * 0.33f), proj.transform.position.z);
+                        proj.transform.forward = new(proj.transform.forward.x, 0f, proj.transform.forward.z);
+                    }
                 }
-                if (lifetime <= 0) Destroy(this.gameObject);
+                if (lifetime <= 0) {
+                    Destroy(this.gameObject);
+                    foreach (StrayProjectile proj in caught)
+                    {
+                        if (!proj) continue;
+                        proj.isMagneted = false;
+                    }
+                }
             }
         }
         public void OnDestroy()

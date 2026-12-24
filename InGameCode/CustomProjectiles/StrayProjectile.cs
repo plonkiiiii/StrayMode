@@ -38,6 +38,13 @@ namespace Straymode.InGameCode.CustomProjectiles
             gameObject.GetOrAddComponent<SimplePortalTraveler>().SetType(PortalTravellerType.PLAYER_PROJECTILE);
             gameObject.GetOrAddComponent<DestroyOnCheckpointRestart>();
             if (isMagnetable) magnetables.Add(this);
+            InvokeRepeating("ClearHits", 0, 0.5f);
+        }
+
+        void ClearHits()
+        {
+            if (!isMagneted) return;
+            hitEnemies.Clear();
         }
 
         void FixedUpdate()
@@ -53,9 +60,9 @@ namespace Straymode.InGameCode.CustomProjectiles
                 {
                     rb.velocity = Vector3.Reflect(rb.velocity, hitInfo.normal);
                     transform.forward = rb.velocity.normalized;
-                    if (Vector3.Dot(transform.forward, hitInfo.point) > 0.85f)
+                    Instantiate(boingObject, transform.position, transform.rotation);
+                    if (Vector3.Dot(transform.forward, hitInfo.point) < 0.85f)
                     {
-                        Instantiate(boingObject, transform.position, transform.rotation);
                         boings++;
                         if (boings > 20)
                         {

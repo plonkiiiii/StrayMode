@@ -33,6 +33,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                     "stray pistol marksman",
                     "shotgunweapon",
                     "shotgunweapon green",
+                    "stray sickles"
                 };
                 st.hole = this;
             }
@@ -190,6 +191,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                     }
                     if (proj.hitter.ToLower().Contains("sickle"))
                     {
+                        if (proj.isMagneted) return;
                         Log("[StrayMode] Black Hole:" + this.gameObject + " " + lastProjDamage);
                         GameObject newProj = FetchFromBundle<GameObject>("Projectiles/SickleProjectile Supercharged Variant.prefab", true);
                         StrayProjectile proj2 = Instantiate(newProj, transform.position, transform.rotation).GetComponent<StrayProjectile>();
