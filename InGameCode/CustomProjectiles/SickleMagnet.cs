@@ -93,6 +93,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                     transform.parent = eidid.transform;
                     GameObject part = Instantiate(Fetch<GameObject>("Assets/Particles/Blood/BS Head.prefab"), hit1.point, Quaternion.identity);
                     part.transform.up = hit1.normal;
+                    part.SetActive(true);
                 }
             }
             else
