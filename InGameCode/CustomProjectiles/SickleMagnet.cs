@@ -68,6 +68,7 @@ namespace Straymode.InGameCode.CustomProjectiles
                     {
                         proj.isMagneted = true;
                         caught.Add(proj);
+                        if (proj.TryGetComponent<SphereCollider>(out SphereCollider scol)) scol.radius *= 2;
                     }
                 }
                 foreach (StrayProjectile proj in caught)
