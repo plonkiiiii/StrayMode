@@ -13,7 +13,7 @@ namespace Straymode.InGameCode.CustomProjectiles
         public float lifetime = 25f;
         public AnimationCurve decayByWeight = AnimationCurve.EaseInOut(0, 1, 20, 5);
         public float catchRange = 7.5f;
-        public GameObject beep, breakParticle;
+        public GameObject beep, breakParticle, hitParticle;
         bool embedded = false;
 
         int environmentMask, hitMask;
@@ -65,6 +65,8 @@ namespace Straymode.InGameCode.CustomProjectiles
                     transform.position = hit.point + hit.normal * col.bounds.extents.magnitude / 2f;
                     rb.isKinematic = true;
                     transform.parent = hit.transform;
+                    GameObject part = Instantiate(hitParticle, hit.point, Quaternion.identity);
+                    part.transform.up = hit.normal;
                 }
             }
             else

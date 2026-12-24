@@ -201,7 +201,7 @@ namespace Straymode.WeaponCode
                     }
                     break;
                 case 1:
-                    GameObject proj = Instantiate(magnetProjectile, cc.transform.position + (cc.transform.forward * 0.1f), cc.transform.rotation);
+                    GameObject proj = Instantiate(magnetProjectile, cc.transform.position + (cc.transform.forward * 0.1f) + (cc.transform.right * 0.33f), cc.transform.rotation);
                     bool flag = true;
                     if (CameraFrustumTargeter.Instance.CurrentTarget && CameraFrustumTargeter.Instance.IsAutoAimed)
                     {
