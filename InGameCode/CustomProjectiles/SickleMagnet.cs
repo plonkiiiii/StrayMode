@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using ULTRAKILL.Cheats;
 using UnityEngine;
+using static Straymode.MainCode;
 
 namespace Straymode.InGameCode.CustomProjectiles
 {
@@ -67,6 +68,31 @@ namespace Straymode.InGameCode.CustomProjectiles
                     transform.parent = hit.transform;
                     GameObject part = Instantiate(hitParticle, hit.point, Quaternion.identity);
                     part.transform.up = hit.normal;
+                }
+                if (Physics.Raycast(transform.position, rb.velocity.normalized, out RaycastHit hit1, col.bounds.extents.magnitude, this.hitMask))
+                {
+                    EnemyIdentifier eid = null;
+                    EnemyIdentifierIdentifier eidid = null;
+                    if (hit.transform.TryGetComponent<EnemyIdentifierIdentifier>(out eidid))
+                    {
+                        eid = eidid.eid;
+                    }
+                    else
+                    {
+                        if (hit.transform.TryGetComponent<EnemyIdentifier>(out eid))
+                        {
+                            eidid = eid.GetComponentInChildren<EnemyIdentifierIdentifier>();
+                        }
+                    }
+                    if (eid == null) return;
+                    
+                    embedded = true;
+                    transform.forward = Vector3.Lerp(transform.forward, -hit1.normal, 0.5f);
+                    transform.position = hit1.point + hit1.normal * col.bounds.extents.magnitude / 2f;
+                    rb.isKinematic = true;
+                    transform.parent = eidid.transform;
+                    GameObject part = Instantiate(Fetch<GameObject>("Assets/Particles/Blood/BS Head.prefab"), hit1.point, Quaternion.identity);
+                    part.transform.up = hit1.normal;
                 }
             }
             else
