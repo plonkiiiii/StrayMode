@@ -94,7 +94,8 @@ namespace Straymode.InGameCode.CustomProjectiles
                     GameObject part = Instantiate(Fetch<GameObject>("Assets/Particles/Blood/BS Head.prefab"), hit1.point, Quaternion.identity);
                     part.transform.up = hit1.normal;
                     part.SetActive(true);
-                    lifetime *= 0.25f;
+                    lifetime *= 0.5f;
+                    CancelInvoke("ReflectCaught");
                 }
             }
             else
@@ -139,17 +140,18 @@ namespace Straymode.InGameCode.CustomProjectiles
                 }
                 if (lifetime <= 0) {
                     Destroy(this.gameObject);
-                    foreach (StrayProjectile proj in caught)
-                    {
-                        if (!proj) continue;
-                        proj.isMagneted = false;
-                    }
                 }
             }
         }
         public void OnDestroy()
         {
             Instantiate(breakParticle, transform.position, transform.rotation);
+            CancelInvoke("ReflectCaught");
+            foreach (StrayProjectile proj in caught)
+            {
+                if (!proj) continue;
+                proj.isMagneted = false;
+            }
         }
     }
 }
