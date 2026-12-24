@@ -8,6 +8,7 @@
     <RootNamespace>Straymode</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TargetFramework>netstandard2.1</TargetFramework>
+	  <PathMap>$(MSBuildProjectDirectory)=Straymode</PathMap>
 
     <!-- Resources so nuget can find BepInEx and Unity. -->
     <RestoreAdditionalProjectSources>
