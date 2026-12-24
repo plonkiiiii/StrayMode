@@ -73,13 +73,13 @@ namespace Straymode.InGameCode.CustomProjectiles
                 {
                     EnemyIdentifier eid = null;
                     EnemyIdentifierIdentifier eidid = null;
-                    if (hit.transform.TryGetComponent<EnemyIdentifierIdentifier>(out eidid))
+                    if (hit1.transform.TryGetComponent<EnemyIdentifierIdentifier>(out eidid))
                     {
                         eid = eidid.eid;
                     }
                     else
                     {
-                        if (hit.transform.TryGetComponent<EnemyIdentifier>(out eid))
+                        if (hit1.transform.TryGetComponent<EnemyIdentifier>(out eid))
                         {
                             eidid = eid.GetComponentInChildren<EnemyIdentifierIdentifier>();
                         }
