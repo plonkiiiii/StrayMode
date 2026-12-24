@@ -20,21 +20,43 @@ namespace Straymode.WeaponCode
 
         public GameObject projectile;
 
+        public List<AudioSource> chargedSounds;
+        public List<GameObject> runes;
+
+        public GameObject magnetProjectile;
+
         Charge ammo
         {
             get
             {
-                if (_ammo == null && !charges.TryGetValue("shoalt1", out _ammo))
+                if (_ammo == null && !charges.TryGetValue("shoalt" + variant, out _ammo))
                 {
                     _ammo = new(3, 3, 3f / 6f, true, false, -1);
-                    charges.Add("shoalt1", _ammo);
+                    charges.Add("shoalt" + variant, _ammo);
                 }
                 return _ammo;
             }
         }
         Charge _ammo;
 
+        Charge magnet
+        {
+            get
+            {
+                if(variant == 1)
+                    if (_magnet == null && !charges.TryGetValue("shoalt" + variant + "_alt", out _magnet))
+                    {
+                        _magnet = new(7f, 7f, 1f, true, false, -1);
+                        charges.Add("shoalt"+variant+"_alt", _magnet);
+                    }
+                return _magnet;
+            }
+        }
+        Charge _magnet;
+
         int equips = 0;
+
+        public int variant = 1;
 
         int ammoCount
         {
@@ -82,12 +104,24 @@ namespace Straymode.WeaponCode
             if (MainCode.sickles.Contains(this)) MainCode.sickles.Remove(this);
         }
 
+        bool charged = true;
         public void Update()
         {
             if (ammoCount > 0)
             {
                 equips = 0;
                 anim.SetBool("EquipAlt", false);
+            }
+            if (magnet.GetPercentage() >= 95f && !charged)
+            {
+                foreach (GameObject obj in runes) obj.SetActive(true);
+                foreach (AudioSource src in chargedSounds) src.Play();
+                charged = true;
+            }
+            if (magnet.GetPercentage() < 95f && charged)
+            {
+                foreach (GameObject obj in runes) obj.SetActive(false);
+                charged = false;
             }
             if (anim.GetInteger("Ammo") < ammoCount && isReady)
             {
@@ -108,6 +142,10 @@ namespace Straymode.WeaponCode
             if (isource.Fire1.IsPressed && isReady && ammo.amt >= 1)
             {
                 Fire();
+            }
+            if (isource.Fire2.IsPressed && isReady && charged)
+            {
+                Fire(1);
             }
         }
 
@@ -161,6 +199,19 @@ namespace Straymode.WeaponCode
                             sickles[i].SetActive(false);
                         }
                     }
+                    break;
+                case 1:
+                    GameObject proj = Instantiate(magnetProjectile, cc.transform.position + (cc.transform.forward * 0.1f), cc.transform.rotation);
+                    bool flag = true;
+                    if (CameraFrustumTargeter.Instance.CurrentTarget && CameraFrustumTargeter.Instance.IsAutoAimed)
+                    {
+                        flag = false;
+                        proj.transform.LookAt(CameraFrustumTargeter.Instance.CurrentTarget.bounds.center);
+                    }
+                    proj.GetComponent<Rigidbody>().velocity = proj.transform.forward * 125f + Vector3.up * (flag ? 10f : 0f);
+                    isReady = false;
+                    anim.SetTrigger("FireMagnet");
+                    magnet.SetTo(0);
                     break;
             }
         }

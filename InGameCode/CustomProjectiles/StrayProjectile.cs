@@ -23,8 +23,13 @@ namespace Straymode.InGameCode.CustomProjectiles
         int tick = 0;
 
         [HideInInspector] public bool canReflect = true;
+        [HideInInspector] public bool isMagneted = false;
 
         public bool isMagnetable = false;
+
+        int boings = 0;
+
+        public static List<StrayProjectile> magnetables = new();
 
         void Start()
         {
@@ -32,6 +37,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             rb = GetComponent<Rigidbody>();
             gameObject.GetOrAddComponent<SimplePortalTraveler>().SetType(PortalTravellerType.PLAYER_PROJECTILE);
             gameObject.GetOrAddComponent<DestroyOnCheckpointRestart>();
+            if (isMagnetable) magnetables.Add(this);
         }
 
         void FixedUpdate()
@@ -47,13 +53,22 @@ namespace Straymode.InGameCode.CustomProjectiles
                 {
                     rb.velocity = Vector3.Reflect(rb.velocity, hitInfo.normal);
                     transform.forward = rb.velocity.normalized;
-                    Instantiate(boingObject, transform.position, transform.rotation);
+                    if (Vector3.Dot(transform.forward, hitInfo.point) > 0.85f)
+                    {
+                        Instantiate(boingObject, transform.position, transform.rotation);
+                        boings++;
+                        if (boings > 20)
+                        {
+                            Destroy(gameObject);
+                        }
+                    }
                 }
             }
         }
 
         public void OnDestroy()
         {
+            if (isMagnetable) magnetables.Remove(this);
             Instantiate(breakObject, transform.position, transform.rotation);
         }
 
@@ -84,6 +99,14 @@ namespace Straymode.InGameCode.CustomProjectiles
             {
                 damage *= 0.67f;
                 speed += initialSpeed * 0.2f;
+            }
+            else
+            {
+                boings++;
+                if (boings > 20)
+                {
+                    Destroy(gameObject);
+                }
             }
             if (damage < 0.5f)
             {
