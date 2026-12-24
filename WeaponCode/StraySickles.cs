@@ -104,9 +104,34 @@ namespace Straymode.WeaponCode
             if (MainCode.sickles.Contains(this)) MainCode.sickles.Remove(this);
         }
 
+        public void UpdateColors()
+        {
+            color = ColorBlindSettings.Instance.variationColors[variant - 1];
+            SpriteRenderer[] srends = GetComponentsInChildren<SpriteRenderer>(true);
+            foreach (SpriteRenderer rend in srends)
+            {
+                rend.color = new(color.r, color.g, color.b, rend.color.a);
+            }
+            ParticleSystem[] systems = GetComponentsInChildren<ParticleSystem>(true);
+            foreach (ParticleSystem sys in systems)
+            {
+                sys.startColor = new(color.r, color.g, color.b, sys.startColor.a);
+            }
+            Light[] lights = GetComponentsInChildren<Light>(true);
+            foreach (Light light in lights)
+            {
+                light.color = new(color.r, color.g, color.b, light.color.a);
+            }
+
+        }
+
         bool charged = true;
+
+        Color color;
+
         public void Update()
         {
+            if (color != ColorBlindSettings.Instance.variationColors[variant - 1]) UpdateColors();
             if (ammoCount > 0)
             {
                 equips = 0;

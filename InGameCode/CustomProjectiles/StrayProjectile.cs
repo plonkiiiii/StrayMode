@@ -38,7 +38,7 @@ namespace Straymode.InGameCode.CustomProjectiles
             gameObject.GetOrAddComponent<SimplePortalTraveler>().SetType(PortalTravellerType.PLAYER_PROJECTILE);
             gameObject.GetOrAddComponent<DestroyOnCheckpointRestart>();
             if (isMagnetable) magnetables.Add(this);
-            InvokeRepeating("ClearHits", 0, 0.5f);
+            InvokeRepeating("ClearHits", 0, 2f);
         }
 
         void ClearHits()
