@@ -940,10 +940,13 @@ namespace Straymode
                     }
                     foreach (Animator a in e.GetComponentsInChildren<Animator>(true))
                     {
-                        if (a.runtimeAnimatorController.name.Contains("Ferryman"))
+                        if (a?.runtimeAnimatorController?.name != null)
                         {
-                            GameObject obj = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/FerrymanNew.fbx", true), a.avatarRoot);
-                            obj.GetOrAddComponent<BoneMerge>().referenceObject = a.avatarRoot;
+                            if (a.runtimeAnimatorController.name.Contains("Ferryman"))
+                            {
+                                GameObject obj = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/FerrymanNew.fbx", true), a.avatarRoot);
+                                obj.GetOrAddComponent<BoneMerge>().referenceObject = a.avatarRoot;
+                            }
                         }
                     }
                     FindObjectEvenIfDisabled("3 - Ferryman's Cabin", "3 Nonstuff/Interior/Book with Stand/Book").GetComponent<Readable>().content =
