@@ -4070,6 +4070,108 @@ namespace Straymode
                 }
             }
             // FERRYWOMAN
+            [HarmonyPrefix, HarmonyPatch(typeof(Ferryman), nameof(Ferryman.AttackCheck))]
+            public static bool ImSorryTwo(Ferryman __instance)
+            {
+                if (!tcenabled) return true;
+                if (SceneHelper.CurrentScene != "Level 5-2") return true;
+                if (__instance.lightningBoltCooldown <= 0f && MonoSingleton<EnemyCooldowns>.Instance.ferrymanCooldown <= 0f && __instance.eid.zapperer == null)
+                {
+                    if (UnityEngine.Random.Range(0f, 1f) > 0.5f)
+                    {
+                        __instance.LightningBolt(true);
+                        return false;
+                    }
+                    __instance.lightningBoltCooldown = 0.4f;
+                    return false;
+                }
+                else
+                {
+                    float num = Vector3.Distance(__instance.playerPos, __instance.transform.position);
+                    if (num < 8f && (__instance.targetPos.y > __instance.transform.position.y + 5f || (__instance.targetVel.y > 5f && !__instance.eid.target.isOnGround)))
+                    {
+                        if (__instance.playerRetreating && __instance.rollCooldown <= 0f)
+                        {
+                            __instance.Roll(false);
+                            return false;
+                        }
+                        if (num < 5f && __instance.targetPos.y < __instance.transform.position.y + 20f)
+                        {
+                            __instance.Uppercut();
+                        }
+                        return false;
+                    }
+                    else if (num > 8f || (__instance.playerRetreating && MonoSingleton<NewMovement>.Instance.sliding))
+                    {
+                        if (__instance.vaultCooldown > 0f || num >= 35f || num <= 30f || __instance.playerApproaching || __instance.targetPos.y > __instance.transform.position.y + 20f)
+                        {
+                            if (num < 14f && __instance.playerRetreating && !__instance.playerAbove)
+                            {
+                                if (UnityEngine.Random.Range(0f, 1f) < __instance.stingerChance || __instance.rollCooldown > 0f)
+                                {
+                                    __instance.stingerChance = Mathf.Min(0.25f, __instance.stingerChance - 0.25f);
+                                    __instance.Stinger();
+                                    return false;
+                                }
+                                __instance.stingerChance = Mathf.Max(0.75f, __instance.stingerChance + 0.25f);
+                                __instance.Roll(false);
+                            }
+                            return false;
+                        }
+                        __instance.vaultCooldown = 2f;
+                        if (__instance.difficulty >= 3)
+                        {
+                            __instance.VaultSwing();
+                            return false;
+                        }
+                        __instance.Vault();
+                        return false;
+                    }
+                    else if (__instance.playerApproaching)
+                    {
+                        if (UnityEngine.Random.Range(0f, 1f) < 0.25f)
+                        {
+                            if (UnityEngine.Random.Range(0f, 1f) < 0.75f && __instance.rollCooldown <= 0f)
+                            {
+                                __instance.Roll(true);
+                                return false;
+                            }
+                            if (UnityEngine.Random.Range(0f, 1f) < 0.5f)
+                            {
+                                __instance.KickCombo();
+                                return false;
+                            }
+                            __instance.OarCombo();
+                            return false;
+                        }
+                        else
+                        {
+                            if (UnityEngine.Random.Range(0f, 1f) < __instance.overheadChance)
+                            {
+                                __instance.overheadChance = Mathf.Min(0.25f, __instance.overheadChance - 0.25f);
+                                __instance.Downslam();
+                                return false;
+                            }
+                            __instance.overheadChance = Mathf.Max(0.75f, __instance.overheadChance + 0.25f);
+                            __instance.BackstepAttack();
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        if (UnityEngine.Random.Range(0f, 1f) < __instance.kickComboChance)
+                        {
+                            __instance.kickComboChance = Mathf.Min(0.25f, __instance.kickComboChance - 0.25f);
+                            __instance.KickCombo();
+                            return false;
+                        }
+                        __instance.kickComboChance = Mathf.Max(0.75f, __instance.kickComboChance + 0.25f);
+                        __instance.OarCombo();
+                        return false;
+                    }
+                }
+                return false;
+            }
             [HarmonyPostfix, HarmonyPatch(typeof(Ferryman), nameof(Ferryman.Start))]
             public static void ImSoFuckingSorry(Ferryman __instance)
             {
