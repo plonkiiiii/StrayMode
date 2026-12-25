@@ -936,7 +936,15 @@ namespace Straymode
                     SkinnedMeshRenderer[] meshrenderers = e.GetComponentsInChildren<SkinnedMeshRenderer>(true);
                     for (int i1 = 0; i1 < meshrenderers.Length; i1++)
                     {
-                        meshrenderers[i1].gameObject.AddComponent<FuckingFerrymanMaterialSetter>();
+                        meshrenderers[i1].enabled = false;
+                    }
+                    foreach (Animator a in e.GetComponentsInChildren<Animator>(true))
+                    {
+                        if (a.runtimeAnimatorController.name.Contains("Ferryman"))
+                        {
+                            GameObject obj = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/FerrymanNew.fbx", true), a.avatarRoot);
+                            obj.GetOrAddComponent<BoneMerge>().referenceObject = a.avatarRoot;
+                        }
                     }
                     FindObjectEvenIfDisabled("3 - Ferryman's Cabin", "3 Nonstuff/Interior/Book with Stand/Book").GetComponent<Readable>().content =
                         "<b>TEXT SCANNED - LEGIBLE SCRIPT:</b>\r\n\r\n" +
@@ -4062,50 +4070,28 @@ namespace Straymode
                 }
             }
             // FERRYWOMAN
+            [HarmonyPostfix, HarmonyPatch(typeof(Ferryman), nameof(Ferryman.Start))]
+            public static void ImSoFuckingSorry(Ferryman __instance)
+            {
+                if (!tcenabled) return;
+                if (SceneHelper.CurrentScene != "Level 5-2") return;
+                if (__instance.GetComponentInChildren<BoneMerge>(true) != null) return;
+                GameObject obj = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/FerrymanNew.fbx", true), __instance.anim.avatarRoot);
+                obj.GetOrAddComponent<BoneMerge>().referenceObject = __instance.anim.avatarRoot;
+            }
             public class FuckingFerrymanMaterialSetter : MonoBehaviour
             {
-                SkinnedMeshRenderer meshrenderer;
-                Dictionary<string, Material> mats = new Dictionary<string, Material>()
-                {
-                    { "Ferryman" , FetchFromBundle<Material>("Enemies/Ferry2/Ferryman.mat", true) },
-                    { "Oar" , FetchFromBundle<Material>("Enemies/Ferry2/Oar.mat", true) },
-                };
-
                 public void Start()
                 {
-                    meshrenderer = GetComponent<SkinnedMeshRenderer>();
-                    if (transform.parent.Find("Armature/Root/Spine_01/Spine_02/Spine_03/Head/Head_End/SkullRed") == null)
+                    Transform armature = transform.parent;
+                    while (armature != null && armature.name != "Armature")
                     {
-                        GameObject skull = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/SkullRed.prefab", true), transform.position, transform.rotation, transform.parent.Find("Armature/Root/Spine_01/Spine_02/Spine_03/Head/Head_End"));
-                        skull.name = "SkullRed";
-                        skull.transform.localPosition = new Vector3(-0.000245f, 0f, 0f);
-                        skull.transform.localRotation = Quaternion.Euler(-110, 90, -90);
+                        armature = armature.parent;
                     }
-                }
-                public void FixedUpdate()
-                {
-                    for (int i = 0; i < meshrenderer.materials.Length; i++)
-                    {
-                        if (!meshrenderer.materials[i].name.ToLower().Contains("simplified"))
-                        {
-                            if (meshrenderer.materials[i].name.Contains("Ferryman") && !meshrenderer.materials[i].name.Contains("Oar"))
-                            {
-                                if (meshrenderer.materials[i].GetTexture("_MainTex") != mats["Ferryman"].GetTexture("_MainTex"))
-                                {
-                                    meshrenderer.materials[i].SetTexture("_MainTex", mats["Ferryman"].GetTexture("_MainTex"));
-                                    Log("Replaced Material for " + meshrenderer.gameObject);
-                                }
-                            }
-                            if (meshrenderer.materials[i].name.Contains("Oar"))
-                            {
-                                if (meshrenderer.materials[i].GetTexture("_MainTex") != mats["Oar"].GetTexture("_MainTex"))
-                                {
-                                    meshrenderer.materials[i].SetTexture("_MainTex", mats["Oar"].GetTexture("_MainTex"));
-                                    Log("Replaced Material for " + meshrenderer.gameObject);
-                                }
-                            }
-                        }
-                    }
+                    GameObject obj = Instantiate(FetchFromBundle<GameObject>("Enemies/Ferry2/FerrymanNew.fbx", true));
+                    obj.transform.Find("Armature").GetOrAddComponent<BoneMerge>().referenceObject = armature;
+                    obj.transform.Find("Armature").GetOrAddComponent<BoneMerge>().Initialize();
+                    obj.transform.parent = armature;
                 }
             }
             [HarmonyPrefix]
